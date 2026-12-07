@@ -1,0 +1,29 @@
+{
+  "enabledMcpjsonServers": [
+    "awslabs-aws-documentation-mcp-server",
+    "context7",
+    "github",
+    "youtrack",
+    "dev",
+    "terraform",
+    "opentofu"
+  ],
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "github@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
+    "mcp-server-dev@claude-plugins-official": true,
+    "slack@claude-plugins-official": true,
+    "discord@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(codestat:*)",
+      "Bash(node codestat/dist/cli.js:*)"
+    ]
+  }
+}
