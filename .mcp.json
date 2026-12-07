@@ -47,6 +47,25 @@
     "dev": {
       "type": "http",
       "url": "https://devplaybook.nr1e.com"
+    },
+    "terraform": {
+      "type": "stdio",
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "hashicorp/terraform-mcp-server",
+        "--toolsets=registry"
+      ]
+    },
+    "opentofu": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@opentofu/opentofu-mcp-server"
+      ]
     }
   }
 }

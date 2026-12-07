@@ -93,6 +93,7 @@ silently. Never run `terraform apply` or `terraform destroy`, and do not run
 When a module's variables or outputs change, update its `README.md` and its
 example in the same change.
 
-Check provider resource arguments against current documentation (the
-`context7` MCP server is registered for this) instead of relying on memory; the
-AWS provider changes often.
+Check provider resource arguments against current documentation instead of
+relying on memory; the AWS provider changes often. The `terraform` MCP server
+(Terraform Registry, needs Docker running) and the `opentofu` MCP server
+(OpenTofu Registry) are registered for this, with `context7` as a fallback.
