@@ -26,8 +26,10 @@ module "example" {
 }
 ```
 
-- Releases are git tags of the form `vX.Y.Z`. The registry ignores every other
-  tag. One tag versions every module in the repository together.
+- Releases are git tags of the form `vX.Y.Z`; that is this repository's
+  convention. The registry publishes a release for any semantic-version tag,
+  with or without the `v` prefix, so never push an unprefixed `X.Y.Z` tag. One
+  tag versions every module in the repository together.
 - Follow semantic versioning. Renaming or removing a variable or output,
   changing a variable's type or default in a way that alters a plan, raising a
   minimum Terraform or provider version, and anything that forces a resource to
