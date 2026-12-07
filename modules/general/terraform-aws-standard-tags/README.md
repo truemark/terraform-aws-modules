@@ -10,8 +10,8 @@ https://github.com/truemark/cdk/blob/main/packages/truemark-cdk-lib/aws-tags/lib
 
 ```hcl
 module "tags" {
-  source  = "truemark/truemark/aws//modules/general/terraform-aws-standard-tags"
-  version = "1.0.1"
+  source  = "truemark/modules/aws//modules/general/terraform-aws-standard-tags"
+  version = "~> 0.1"
 
   cost_center = {
     business_unit_name = "example-bu"
@@ -33,7 +33,7 @@ output "tags" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3 |
 
 ## Providers
 

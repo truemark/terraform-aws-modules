@@ -9,7 +9,10 @@ permissions:
   pages: write
   id-token: write
 jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
   publish:
+    needs: check
     uses: truemark/github-workflows/.github/workflows/terraform-module.yml@main
     secrets:
       app-id: ${{ secrets.RELEASE_BOT_ID }}
