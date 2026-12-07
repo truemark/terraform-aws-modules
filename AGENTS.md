@@ -94,5 +94,5 @@ When a module's variables or outputs change, update its `README.md` and its
 example in the same change.
 
 Check provider resource arguments against current documentation (the
-`awslabs-iac-mcp-server` and `context7` MCP servers are registered for this)
-instead of relying on memory; the AWS provider changes often.
+`context7` MCP server is registered for this) instead of relying on memory; the
+AWS provider changes often.
