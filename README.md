@@ -24,7 +24,9 @@ example. Runnable examples live under `examples/`.
 
 ## Modules
 
-No modules have been published yet.
+| Module                                                                   |
+|--------------------------------------------------------------------------|
+| [Standard Tags](./modules/general/terraform-aws-standard-tags/README.md) |
 
 ## Repository layout
 
