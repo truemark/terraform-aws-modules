@@ -1,6 +1,6 @@
 locals {
   domain_role_name = "${var.instance_name}-active-directory"
-  }
+}
 
 locals {
   tags = merge(var.tags,
@@ -267,7 +267,7 @@ data "aws_iam_policy_document" "assume_s3_data_archive_role_policy" {
   source_policy_documents = var.share_to_nonprod_account != null ? [
     data.aws_iam_policy_document.assume_s3_data_archive_role_policy_rds[0].json,
     data.aws_iam_policy_document.share_s3_data_archive_sts[count.index].json
-  ] : [
+    ] : [
     data.aws_iam_policy_document.assume_s3_data_archive_role_policy_rds[0].json
   ]
 }
