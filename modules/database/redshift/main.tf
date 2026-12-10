@@ -68,9 +68,9 @@ resource "aws_iam_role" "redshift_role" {
   })
 
   tags = {
-  Environment = "dev"
-  Project     = "redshift-cluster"
-}
+    Environment = "dev"
+    Project     = "redshift-cluster"
+  }
 
 }
 
@@ -95,7 +95,7 @@ resource "aws_secretsmanager_secret" "redshift_password" {
 }
 
 resource "aws_secretsmanager_secret_version" "redshift_password_version" {
-  secret_id     = aws_secretsmanager_secret.redshift_password.id
+  secret_id = aws_secretsmanager_secret.redshift_password.id
   secret_string = jsonencode({
     username = var.master_username,
     password = random_password.redshift_password.result
@@ -110,9 +110,9 @@ resource "aws_redshift_subnet_group" "subnet_group" {
   subnet_ids  = var.subnet_ids
 
   tags = {
-  Environment = "dev"
-  Project     = "redshift-cluster"
-}
+    Environment = "dev"
+    Project     = "redshift-cluster"
+  }
 
 }
 
@@ -122,21 +122,21 @@ locals {
 
 # ----------- Redshift Cluster -----------
 resource "aws_redshift_cluster" "redshift" {
-  cluster_identifier           = var.cluster_identifier
-  cluster_subnet_group_name    = var.subnet_group_name != null ? var.subnet_group_name : aws_redshift_subnet_group.subnet_group[0].name
-  cluster_type                 = var.number_of_nodes == 1 ? "single-node" : "multi-node"
-  database_name                = var.database_name
-  encrypted                    = true
-  iam_roles                    = [aws_iam_role.redshift_role.arn]
-  master_password              = jsondecode(aws_secretsmanager_secret_version.redshift_password_version.secret_string)["password"]
-  master_username              = var.master_username
-  node_type                    = var.node_type
-  number_of_nodes              = var.number_of_nodes
-  port                         = var.port
-  publicly_accessible          = false
-  skip_final_snapshot          = var.skip_final_snapshot
-  final_snapshot_identifier    = local.final_snapshot_id
-  vpc_security_group_ids       = [aws_security_group.redshift_sg.id]
+  cluster_identifier        = var.cluster_identifier
+  cluster_subnet_group_name = var.subnet_group_name != null ? var.subnet_group_name : aws_redshift_subnet_group.subnet_group[0].name
+  cluster_type              = var.number_of_nodes == 1 ? "single-node" : "multi-node"
+  database_name             = var.database_name
+  encrypted                 = true
+  iam_roles                 = [aws_iam_role.redshift_role.arn]
+  master_password           = jsondecode(aws_secretsmanager_secret_version.redshift_password_version.secret_string)["password"]
+  master_username           = var.master_username
+  node_type                 = var.node_type
+  number_of_nodes           = var.number_of_nodes
+  port                      = var.port
+  publicly_accessible       = false
+  skip_final_snapshot       = var.skip_final_snapshot
+  final_snapshot_identifier = local.final_snapshot_id
+  vpc_security_group_ids    = [aws_security_group.redshift_sg.id]
 
   tags = {
     Environment = "dev"

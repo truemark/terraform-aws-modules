@@ -14,7 +14,7 @@ module "db" {
   source  = "terraform-aws-modules/rds/aws"
   version = "6.5.4"
 
-  create_db_parameter_group = var.create_db_parameter_group
+  create_db_parameter_group   = var.create_db_parameter_group
   allocated_storage           = var.allocated_storage
   auto_minor_version_upgrade  = var.auto_minor_version_upgrade
   apply_immediately           = var.apply_immediately
