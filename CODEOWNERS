@@ -13,9 +13,9 @@
 # Category-level defaults
 /modules/general/                              @truemark/harmony
 /modules/database/                             @truemark/db-warden
+/modules/networking/                           @truemark/harmony
 
 # TODO: assign a real owning team and uncomment once each category is populated
-# /modules/networking/                         @truemark/<team>
 # /modules/security/                           @truemark/<team>
 # /modules/eks/                                @truemark/<team>
 
