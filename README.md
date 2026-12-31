@@ -24,9 +24,19 @@ example. Runnable examples live under `examples/`.
 
 ## Modules
 
+### General
+
 | Module                                                                   |
 |--------------------------------------------------------------------------|
 | [Standard Tags](./modules/general/terraform-aws-standard-tags/README.md) |
+
+### Networking
+
+| Module | Example |
+|--------|---------|
+| [VPC](./modules/networking/vpc/README.md) | [Example](./examples/networking/vpc) |
+| [NAT Instance](./modules/networking/nat-instance/README.md) | [Example](./examples/networking/nat-instance) |
+| [Network Parameters](./modules/networking/network-parameters/README.md) | [Example](./examples/networking/network-parameters) |
 
 ## Repository layout
 
