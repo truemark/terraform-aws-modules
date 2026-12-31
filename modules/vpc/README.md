@@ -3,14 +3,14 @@
 Wraps [terraform-aws-modules/vpc/aws](https://registry.terraform.io/modules/terraform-aws-modules/vpc/aws/latest)
 with TrueMark's standard subnet layout. It optionally adds NAT, S3 and DynamoDB
 gateway endpoints, and stores the network identifiers in Parameter Store with
-the [network-parameters](../network-parameters/README.md) module.
+the [network-parameters](https://github.com/truemark/terraform-aws-modules/tree/main/modules/network-parameters) module.
 
 ## Usage
 
 ```hcl
 module "vpc" {
-  source  = "truemark/modules/aws//modules/networking/vpc"
-  version = "~> 0.2"
+  source  = "truemark/modules/aws//modules/vpc"
+  version = "~> 0.3"
 
   name        = "services"
   network     = "10.100.0.0"
@@ -25,7 +25,7 @@ module "vpc" {
 - `none` (default): no NAT.
 - `single_az`: one NAT gateway shared by all availability zones.
 - `multi_az`: one NAT gateway in each availability zone.
-- `nat_instance`: a small EC2 instance, using the [nat-instance](../nat-instance/README.md) module.
+- `nat_instance`: a small EC2 instance, using the [nat-instance](https://github.com/truemark/terraform-aws-modules/tree/main/modules/nat-instance) module.
 
 Private, public, intra, database and elasticache subnets are created by default;
 set the matching variable to `false` to leave one out. Redshift subnets are off
@@ -77,8 +77,8 @@ source  = "truemark/network/aws//modules/vpc"
 version = "~> 0.0"
 
 # After
-source  = "truemark/modules/aws//modules/networking/vpc"
-version = "~> 0.2"
+source  = "truemark/modules/aws//modules/vpc"
+version = "~> 0.3"
 ```
 
 <!-- BEGIN_TF_DOCS -->

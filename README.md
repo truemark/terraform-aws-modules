@@ -26,17 +26,17 @@ example. Runnable examples live under `examples/`.
 
 ### General
 
-| Module                                                                   |
-|--------------------------------------------------------------------------|
-| [Standard Tags](./modules/general/terraform-aws-standard-tags/README.md) |
+| Module |
+|--------|
+| [Standard Tags](https://github.com/truemark/terraform-aws-modules/tree/main/modules/standard-tags) |
 
 ### Networking
 
 | Module | Example |
 |--------|---------|
-| [VPC](./modules/networking/vpc/README.md) | [Example](./examples/networking/vpc) |
-| [NAT Instance](./modules/networking/nat-instance/README.md) | [Example](./examples/networking/nat-instance) |
-| [Network Parameters](./modules/networking/network-parameters/README.md) | [Example](./examples/networking/network-parameters) |
+| [VPC](https://github.com/truemark/terraform-aws-modules/tree/main/modules/vpc) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/vpc) |
+| [NAT Instance](https://github.com/truemark/terraform-aws-modules/tree/main/modules/nat-instance) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/nat-instance) |
+| [Network Parameters](https://github.com/truemark/terraform-aws-modules/tree/main/modules/network-parameters) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/network-parameters) |
 
 ## Repository layout
 
@@ -59,4 +59,4 @@ Modules do not configure providers or backends; the caller does.
 
 ## License
 
-Licensed under the [Apache License, Version 2.0](LICENSE).
+Licensed under the [Apache License, Version 2.0](https://github.com/truemark/terraform-aws-modules/blob/main/LICENSE).

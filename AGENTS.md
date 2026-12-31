@@ -51,7 +51,10 @@ examples/<name>/  a runnable root module that calls modules/<name>
 ```
 
 The root of the repository keeps a `README.md` and `LICENSE`, which the registry
-displays. Module directory names are lowercase and hyphenated.
+displays. Module directory names are lowercase and hyphenated. Do not nest
+modules in category directories: the registry only lists `modules/<name>` and
+`examples/<name>`. Use absolute GitHub URLs for links in READMEs, because relative
+links break on the registry.
 
 ## Writing modules
 

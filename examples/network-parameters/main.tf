@@ -4,7 +4,7 @@ provider "aws" {
 
 # Reads the parameters that the vpc example stores.
 module "parameters" {
-  source = "../../../modules/networking/network-parameters"
+  source = "../../modules/network-parameters"
 
   name = "example"
 }

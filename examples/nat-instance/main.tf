@@ -3,7 +3,7 @@ provider "aws" {
 }
 
 module "vpc" {
-  source = "../../../modules/networking/vpc"
+  source = "../../modules/vpc"
 
   name        = "example"
   network     = "10.100.0.0"
@@ -11,7 +11,7 @@ module "vpc" {
 }
 
 module "nat" {
-  source = "../../../modules/networking/nat-instance"
+  source = "../../modules/nat-instance"
 
   name                        = "example"
   vpc_id                      = module.vpc.vpc_id

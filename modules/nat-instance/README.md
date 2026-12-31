@@ -11,8 +11,8 @@ non-production networks.
 
 ```hcl
 module "nat" {
-  source  = "truemark/modules/aws//modules/networking/nat-instance"
-  version = "~> 0.2"
+  source  = "truemark/modules/aws//modules/nat-instance"
+  version = "~> 0.3"
 
   name                        = "main"
   vpc_id                      = module.vpc.vpc_id
@@ -43,15 +43,15 @@ source  = "truemark/network/aws//modules/nat-instance"
 version = "~> 0.0"
 
 # After
-source  = "truemark/modules/aws//modules/networking/nat-instance"
-version = "~> 0.2"
+source  = "truemark/modules/aws//modules/nat-instance"
+version = "~> 0.3"
 ```
 
 ## Credits
 
 Derived from [int128/terraform-aws-nat-instance](https://github.com/int128/terraform-aws-nat-instance)
 (Apache 2.0). `snat.sh` is adapted from [fck-nat](https://github.com/AndrewGuenther/fck-nat)
-(MIT); see [LICENSE-fck-nat](LICENSE-fck-nat).
+(MIT); see [LICENSE-fck-nat](https://github.com/truemark/terraform-aws-modules/blob/main/modules/nat-instance/LICENSE-fck-nat).
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
