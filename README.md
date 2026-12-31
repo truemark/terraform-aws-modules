@@ -42,26 +42,26 @@ example. Runnable examples live under `examples/`.
 
 | Module | Path | Example |
 |---|---|---|
-| [Database Prometheus Alerts](./modules/database/database-prometheus-alerts/README.md) | `database-prometheus-alerts` | [Example](./examples/database/database-prometheus-alerts) |
-| [Rds Aurora Alarms](./modules/database/rds-aurora-alarms/README.md) | `rds-aurora-alarms` | [Example](./examples/database/rds-aurora-alarms) |
-| [Rds Aurora Mysql](./modules/database/rds-aurora-mysql/README.md) | `rds-aurora-mysql` | [Example](./examples/database/rds-aurora-mysql) |
-| [Rds Aurora Mysql Serverless V2](./modules/database/rds-aurora-mysql-serverless-v2/README.md) | `rds-aurora-mysql-serverless-v2` | [Example](./examples/database/rds-aurora-mysql-serverless-v2) |
-| [Rds Aurora Postgres](./modules/database/rds-aurora-postgres/README.md) | `rds-aurora-postgres` | [Example](./examples/database/rds-aurora-postgres) |
-| [Rds Aurora Postgres Serverless](./modules/database/rds-aurora-postgres-serverless/README.md) | `rds-aurora-postgres-serverless` | [Example](./examples/database/rds-aurora-postgres-serverless) |
-| [Rds Aurora Postgres Serverless V2](./modules/database/rds-aurora-postgres-serverless-v2/README.md) | `rds-aurora-postgres-serverless-v2` | [Example](./examples/database/rds-aurora-postgres-serverless-v2) |
-| [Rds Custom Mssql](./modules/database/rds-custom-mssql/README.md) | `rds-custom-mssql` | [Example](./examples/database/rds-custom-mssql) |
-| [Rds Custom Oracle](./modules/database/rds-custom-oracle/README.md) | `rds-custom-oracle` | [Example](./examples/database/rds-custom-oracle) |
-| [Rds Mssql](./modules/database/rds-mssql/README.md) | `rds-mssql` | [Example](./examples/database/rds-mssql) |
-| [Rds Mssql Alarms](./modules/database/rds-mssql-alarms/README.md) | `rds-mssql-alarms` | [Example](./examples/database/rds-mssql-alarms) |
-| [Rds Mysql](./modules/database/rds-mysql/README.md) | `rds-mysql` | [Example](./examples/database/rds-mysql) |
-| [Rds Oracle](./modules/database/rds-oracle/README.md) | `rds-oracle` | [Example](./examples/database/rds-oracle) |
-| [Rds Oracle Alarms](./modules/database/rds-oracle-alarms/README.md) | `rds-oracle-alarms` | [Example](./examples/database/rds-oracle-alarms) |
-| [Rds Postgres](./modules/database/rds-postgres/README.md) | `rds-postgres` | [Example](./examples/database/rds-postgres) |
-| [Rds Postgres Alarms](./modules/database/rds-postgres-alarms/README.md) | `rds-postgres-alarms` | [Example](./examples/database/rds-postgres-alarms) |
-| [Rds Proxy](./modules/database/rds-proxy/README.md) | `rds-proxy` | [Example](./examples/database/rds-proxy) |
-| [Rds Secret](./modules/database/rds-secret/README.md) | `rds-secret` | [Example](./examples/database/rds-secret) |
-| [Redshift Cluster](./modules/database/redshift-cluster/README.md) | `redshift-cluster` |  |
-| [Redshift Serverless](./modules/database/redshift-serverless/README.md) | `redshift-serverless` |  |
+| [Database Prometheus Alerts](https://github.com/truemark/terraform-aws-modules/tree/main/modules/database-prometheus-alerts) | `database-prometheus-alerts` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/database-prometheus-alerts) |
+| [Rds Aurora Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-alarms) | `rds-aurora-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-alarms) |
+| [Rds Aurora Mysql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-mysql) | `rds-aurora-mysql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-mysql) |
+| [Rds Aurora Mysql Serverless V2](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-mysql-serverless-v2) | `rds-aurora-mysql-serverless-v2` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-mysql-serverless-v2) |
+| [Rds Aurora Postgres](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-postgres) | `rds-aurora-postgres` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-postgres) |
+| [Rds Aurora Postgres Serverless](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-postgres-serverless) | `rds-aurora-postgres-serverless` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-postgres-serverless) |
+| [Rds Aurora Postgres Serverless V2](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-postgres-serverless-v2) | `rds-aurora-postgres-serverless-v2` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-postgres-serverless-v2) |
+| [Rds Custom Mssql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-custom-mssql) | `rds-custom-mssql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-custom-mssql) |
+| [Rds Custom Oracle](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-custom-oracle) | `rds-custom-oracle` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-custom-oracle) |
+| [Rds Mssql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-mssql) | `rds-mssql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-mssql) |
+| [Rds Mssql Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-mssql-alarms) | `rds-mssql-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-mssql-alarms) |
+| [Rds Mysql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-mysql) | `rds-mysql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-mysql) |
+| [Rds Oracle](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-oracle) | `rds-oracle` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-oracle) |
+| [Rds Oracle Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-oracle-alarms) | `rds-oracle-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-oracle-alarms) |
+| [Rds Postgres](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-postgres) | `rds-postgres` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-postgres) |
+| [Rds Postgres Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-postgres-alarms) | `rds-postgres-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-postgres-alarms) |
+| [Rds Proxy](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-proxy) | `rds-proxy` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-proxy) |
+| [Rds Secret](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-secret) | `rds-secret` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-secret) |
+| [Redshift Cluster](https://github.com/truemark/terraform-aws-modules/tree/main/modules/redshift-cluster) | `redshift-cluster` |  |
+| [Redshift Serverless](https://github.com/truemark/terraform-aws-modules/tree/main/modules/redshift-serverless) | `redshift-serverless` |  |
 
 ## Repository layout
 
