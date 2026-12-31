@@ -9,8 +9,8 @@ Automation that creates a network stores its identifiers:
 
 ```hcl
 module "parameters" {
-  source  = "truemark/modules/aws//modules/networking/network-parameters"
-  version = "~> 0.2"
+  source  = "truemark/modules/aws//modules/network-parameters"
+  version = "~> 0.3"
 
   name               = module.vpc.name
   vpc_id             = module.vpc.vpc_id
@@ -24,8 +24,8 @@ Other automation looks them up by name:
 
 ```hcl
 module "parameters" {
-  source  = "truemark/modules/aws//modules/networking/network-parameters"
-  version = "~> 0.2"
+  source  = "truemark/modules/aws//modules/network-parameters"
+  version = "~> 0.3"
 
   name = "services"
 }
@@ -47,8 +47,8 @@ source  = "truemark/network-parameters/aws"
 version = "~> 1.1"
 
 # After
-source  = "truemark/modules/aws//modules/networking/network-parameters"
-version = "~> 0.2"
+source  = "truemark/modules/aws//modules/network-parameters"
+version = "~> 0.3"
 ```
 
 This module also replaces `truemark/network/aws//modules/parameters`. There, the
