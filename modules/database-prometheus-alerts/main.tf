@@ -1,7 +1,3 @@
-provider "aws" {
-  region = "us-east-2"
-}
-
 resource "aws_prometheus_rule_group_namespace" "this" {
   name         = var.namespace
   workspace_id = var.prometheus_workspace_id

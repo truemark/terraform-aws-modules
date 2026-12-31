@@ -1,9 +1,3 @@
-variable "region" {
-  type        = string
-  default     = "us-west-2"
-  description = "AWS region"
-}
-
 variable "vpc_id" {
   type        = string
   description = "VPC ID where Redshift Serverless will be deployed"

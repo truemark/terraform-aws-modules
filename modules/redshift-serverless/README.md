@@ -2,11 +2,9 @@
 
 This terraform module provisions an [Amazon Redshift Serverless](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-whatis.html)
 namespace and workgroup, along with a dedicated security group, IAM service role, and a Secrets Manager secret holding the generated admin
-password. Like the `redshift` module, this manages the underlying resources directly rather than wrapping a community module.
+password. Like the `redshift-cluster` module, this manages the underlying resources directly rather than wrapping a community module.
 
 ## Known Limitations
-* This module declares its own `provider "aws"` block scoped to `var.region`. The other submodules in this repo inherit the provider from the
-  calling root module instead, so composing this module alongside others in the same root may require extra provider configuration.
 * The IAM role (`RedshiftServerlessRole`) name is hardcoded rather than derived from `namespace_name`. Creating more than one deployment with
   this module in the same AWS account will fail on the IAM role name collision. (The security group and secret names are correctly namespaced.)
 * There is no `tags` input variable. None of the resources created by this module (namespace, workgroup, IAM role, security group, secret) are tagged.
@@ -19,13 +17,12 @@ password. Like the `redshift` module, this manages the underlying resources dire
 ## Example Usage
 ```
 module "db" {
-  source               = "truemark/database/aws//modules/redshift-serverless"
-  version              = "0.0.1"
+  source               = "truemark/modules/aws//modules/redshift-serverless"
+  version              = "~> 0.4"
 
   base_capacity        = 32
   database_name        = "analytics"
   namespace_name       = "analytics-namespace"
-  region               = "us-west-2"
   subnet_ids           = ["subnet-061343678", "subnet-87654321"]
   vpc_id               = "vpc-01234acffb5bd8"
   workgroup_name       = "analytics-workgroup"
@@ -40,7 +37,6 @@ The following parameters are supported:
 * enhanced_vpc_routing
 * namespace_name
 * publicly_accessible
-* region
 * subnet_ids
 * vpc_id
 * workgroup_name

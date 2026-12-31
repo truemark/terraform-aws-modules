@@ -69,12 +69,6 @@ variable "publicly_accessible" {
   description = "Whether the cluster is publicly accessible"
 }
 
-variable "region" {
-  type        = string
-  default     = "us-west-2"
-  description = "AWS region"
-}
-
 variable "subnet_group_name" {
   type        = string
   default     = null

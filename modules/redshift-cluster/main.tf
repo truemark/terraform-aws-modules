@@ -11,10 +11,6 @@ terraform {
   }
 }
 
-provider "aws" {
-  region = var.region
-}
-
 # ----------- Validation Logic -----------
 locals {
   use_subnet_group = var.subnet_group_name != null

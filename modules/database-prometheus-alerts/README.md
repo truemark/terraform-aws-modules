@@ -1,13 +1,16 @@
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
-No requirements.
+| Name | Version |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.49.0 |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.0 |
 
 ## Modules
 
@@ -16,13 +19,13 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_prometheus_rule_group_namespace.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/prometheus_rule_group_namespace) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_alert_critical_blocking_sessions_count"></a> [alert\_critical\_blocking\_sessions\_count](#input\_alert\_critical\_blocking\_sessions\_count) | Number of blocking sessions before trigger a critical alert | `number` | `5` | no |
 | <a name="input_alert_critical_recovery_file_destination_used_percent"></a> [alert\_critical\_recovery\_file\_destination\_used\_percent](#input\_alert\_critical\_recovery\_file\_destination\_used\_percent) | Percentage of recovery file destination used before trigger a critical alert | `number` | `95` | no |
 | <a name="input_alert_critical_session_utilization_percent"></a> [alert\_critical\_session\_utilization\_percent](#input\_alert\_critical\_session\_utilization\_percent) | Percentage of session utilization before trigger a critical alert | `number` | `95` | no |
