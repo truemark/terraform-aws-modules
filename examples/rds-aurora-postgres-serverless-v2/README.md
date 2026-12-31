@@ -1,53 +1,5 @@
-```terraform
-provider "aws" {
-  region = "us-east-1"
-}
+# rds-aurora-postgres-serverless-v2 example
 
-terraform {
-  backend "s3" {}
-  required_providers {
-    aws = {
-      version = ">= 5.0"
-    }
-  }
-}
+Creates an Aurora PostgreSQL Serverless v2 cluster with one writer and one reader.
 
-data "aws_region" "current" {}
-
-data "aws_caller_identity" "current" {}
-
-data "aws_vpc" "main" {
-  filter {
-    name   = "tag:Name"
-    values = ["tftest-vpc"]
-  }
-}
-
-data "aws_subnets" "private" {
-  filter {
-    name   = "tag:Environment"
-    values = ["tftest"]
-  }
-}
-
-locals {
-  suffix       = terraform.workspace == "prod" ? "" : "${terraform.workspace}"
-  cluster_name = "serverless2${local.suffix}"
-}
-
-module "db" {
-  source                  = "truemark/modules/aws//modules/rds-aurora-postgres-serverless-v2"
-  version                 = "~> 0.4"
-  cluster_identifier      = "local.cluster_name"
-  family                  = "rds-aurora-postgresql15"
-  max_capacity            = 4
-  min_capacity            = 1
-  postgres_engine_version = "15.4"
-  reader_instance_class   = "db.serverless"
-  reader_instance_count   = 1
-  subnet_ids              = data.aws_subnets.private.ids
-  vpc_id                  = data.aws_vpc.main.id
-  writer_instance_class   = "db.serverless"
-  writer_instance_count   = 1
-}
-```
+See the [rds-aurora-postgres-serverless-v2 module](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-postgres-serverless-v2).

@@ -44,6 +44,7 @@ module "db" {
   # https://registry.terraform.io/modules/terraform-aws-modules/rds-aurora/aws/latest
   source         = "terraform-aws-modules/rds-aurora/aws"
   version        = "9.4.0"
+  create         = var.create_cluster
   name           = var.name
   database_name  = var.database_name
   engine         = "aurora-postgresql"
@@ -64,9 +65,17 @@ module "db" {
   apply_immediately               = var.apply_immediately
   skip_final_snapshot             = var.skip_final_snapshot
   storage_encrypted               = true
-  db_parameter_group_name         = var.db_parameter_group_name == null ? element(aws_db_parameter_group.db.*.name, 1) : var.db_parameter_group_name
-  db_cluster_parameter_group_name = var.rds_cluster_parameter_group_name == null ? element(aws_rds_cluster_parameter_group.db.*.name, 1) : var.rds_cluster_parameter_group_name
-  #allowed_cidr_blocks             = var.allowed_cidr_blocks
+  db_parameter_group_name         = var.db_parameter_group_name == null ? one(aws_db_parameter_group.db[*].name) : var.db_parameter_group_name
+  db_cluster_parameter_group_name = var.rds_cluster_parameter_group_name == null ? one(aws_rds_cluster_parameter_group.db[*].name) : var.rds_cluster_parameter_group_name
+  security_group_rules = {
+    ingress = {
+      type        = "ingress"
+      from_port   = 5432
+      to_port     = 5432
+      protocol    = "tcp"
+      cidr_blocks = var.allowed_cidr_blocks
+    }
+  }
   backup_retention_period      = var.backup_retention_period
   preferred_backup_window      = var.preferred_backup_window
   preferred_maintenance_window = var.preferred_maintenance_window

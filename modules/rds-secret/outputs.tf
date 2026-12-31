@@ -1,6 +1,6 @@
 output "password" {
   description = "The password used in the secret"
-  value       = join("", random_password.secret.*.result)
+  value       = var.password != null ? var.password : join("", random_password.secret.*.result)
   sensitive   = true
 }
 

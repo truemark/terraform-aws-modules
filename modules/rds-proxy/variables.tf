@@ -78,9 +78,9 @@ variable "allowed_security_groups" {
 }
 
 variable "allowed_cidr_blocks" {
-  description = "A list of CIDR blocks which are allowed to access the database"
+  description = "A list of CIDR blocks which are allowed to access the proxy. Defaults to none."
   type        = list(string)
-  default     = ["0.0.0.0/0"]
+  default     = []
 }
 
 variable "connection_borrow_timeout" {

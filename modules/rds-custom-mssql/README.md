@@ -16,8 +16,8 @@ Unlike the standard `mssql` module, this module:
 ## Example Usage
 ```
 module "db" {
-  source                      = "truemark/database/aws//modules/mssql-custom"
-  version                     = "0.0.1"
+  source                      = "truemark/modules/aws//modules/rds-custom-mssql"
+  version                     = "~> 0.4"
 
   allocated_storage           = 100
   custom_iam_instance_profile = "AWSRDSCustomInstanceProfileForRdsCustomInstance"

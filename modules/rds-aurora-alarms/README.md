@@ -4,8 +4,8 @@ This repo creates alarms specific to an Aurora RDS cluster.
 ## Example Usage
 ```
 module "cluster_alarms" {
-  source                    = "truemark/aurora-alarms/aws"
-  version                   = "0.0.2"
+  source                    = "truemark/modules/aws//modules/rds-aurora-alarms"
+  version                   = "~> 0.4"
   db_cluster_id             = module.essentialist.cluster_id
   db_cluster_members        = module.essentialist.cluster_members
   sns_topic_name            = "SNSAlerts"

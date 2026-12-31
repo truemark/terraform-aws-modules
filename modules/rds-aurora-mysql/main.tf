@@ -72,12 +72,12 @@ module "db" {
   ca_cert_identifier                    = var.ca_cert_identifier
   cluster_tags                          = var.cluster_tags
   copy_tags_to_snapshot                 = var.copy_tags_to_snapshot
-  create                                = true
+  create                                = var.create
   create_db_subnet_group                = var.create_db_subnet_group
   create_security_group                 = var.create_security_group
   database_name                         = var.database_name
-  db_cluster_parameter_group_name       = var.rds_cluster_parameter_group_name == null ? element(aws_rds_cluster_parameter_group.db.*.name, 1) : var.rds_cluster_parameter_group_name
-  db_parameter_group_name               = var.db_parameter_group_name == null ? element(aws_db_parameter_group.db.*.name, 1) : var.db_parameter_group_name
+  db_cluster_parameter_group_name       = var.rds_cluster_parameter_group_name == null ? one(aws_rds_cluster_parameter_group.db[*].name) : var.rds_cluster_parameter_group_name
+  db_parameter_group_name               = var.db_parameter_group_name == null ? one(aws_db_parameter_group.db[*].name) : var.db_parameter_group_name
   deletion_protection                   = var.deletion_protection
   enabled_cloudwatch_logs_exports       = ["audit", "error", "general", "slowquery"]
   engine                                = "aurora-mysql"
@@ -113,14 +113,14 @@ resource "aws_ram_resource_share" "db" {
 }
 
 resource "aws_secretsmanager_secret" "db" {
-  count       = var.create && var.manage_master_user_password ? 0 : 1
+  count       = var.create && !var.manage_master_user_password ? 1 : 0
   name_prefix = var.master_password_secret_name_prefix == null ? "database/${var.name}/master-" : var.master_password_secret_name_prefix
   description = "Master password for ${var.name}"
   tags        = merge(local.tags, var.password_secret_tags)
 }
 
 resource "aws_secretsmanager_secret_version" "db" {
-  count     = var.create && var.manage_master_user_password ? 0 : 1
+  count     = var.create && !var.manage_master_user_password ? 1 : 0
   secret_id = aws_secretsmanager_secret.db[count.index].id
   secret_string = jsonencode({
     host     = module.db.cluster_endpoint
@@ -144,9 +144,10 @@ module "proxy" {
   source                = "../rds-proxy"
   create_proxy          = var.create_proxy
   name                  = var.name
-  secret_arns           = concat([aws_secretsmanager_secret.db[count.index].arn], var.proxy_secret_arns)
+  secret_arns           = concat([var.manage_master_user_password ? module.db.cluster_master_user_secret[0].secret_arn : aws_secretsmanager_secret.db[0].arn], var.proxy_secret_arns)
   subnets               = var.subnets
   vpc_id                = var.vpc_id
+  allowed_cidr_blocks   = var.ingress_cidrs
   debug_logging         = var.proxy_debug_logging
   idle_client_timeout   = var.proxy_idle_client_timeout
   require_tls           = var.proxy_require_tls

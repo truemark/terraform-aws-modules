@@ -5,8 +5,7 @@ namespace and workgroup, along with a dedicated security group, IAM service role
 password. Like the `redshift-cluster` module, this manages the underlying resources directly rather than wrapping a community module.
 
 ## Known Limitations
-* The IAM role (`RedshiftServerlessRole`) name is hardcoded rather than derived from `namespace_name`. Creating more than one deployment with
-  this module in the same AWS account will fail on the IAM role name collision. (The security group and secret names are correctly namespaced.)
+* No client can connect by default. Set `ingress_cidrs` or `ingress_security_group_ids` to allow access.
 * There is no `tags` input variable. None of the resources created by this module (namespace, workgroup, IAM role, security group, secret) are tagged.
 * The Secrets Manager secret is created with `recovery_window_in_days = 0`, so it is deleted immediately with no recovery grace period if destroyed.
 
@@ -22,6 +21,7 @@ module "db" {
 
   base_capacity        = 32
   database_name        = "analytics"
+  ingress_cidrs        = ["10.0.0.0/16"]
   namespace_name       = "analytics-namespace"
   subnet_ids           = ["subnet-061343678", "subnet-87654321"]
   vpc_id               = "vpc-01234acffb5bd8"
@@ -35,6 +35,8 @@ The following parameters are supported:
 * base_capacity
 * database_name
 * enhanced_vpc_routing
+* ingress_cidrs
+* ingress_security_group_ids
 * namespace_name
 * publicly_accessible
 * subnet_ids

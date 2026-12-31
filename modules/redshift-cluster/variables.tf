@@ -91,3 +91,15 @@ variable "vpc_id" {
   type        = string
   description = "VPC ID where the Redshift cluster will be deployed"
 }
+
+variable "ingress_cidrs" {
+  type        = list(string)
+  default     = []
+  description = "CIDR blocks allowed to connect to Redshift. Defaults to none."
+}
+
+variable "ingress_security_group_ids" {
+  type        = list(string)
+  default     = []
+  description = "Security group IDs allowed to connect to Redshift. Defaults to none."
+}

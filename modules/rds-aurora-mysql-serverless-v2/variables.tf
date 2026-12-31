@@ -15,6 +15,12 @@ variable "cluster_identifier" {
   type        = string
 }
 
+variable "database_name" {
+  description = "Name of the initial database. Defaults to cluster_identifier with hyphens replaced by underscores, because Aurora does not allow hyphens in a database name."
+  type        = string
+  default     = null
+}
+
 variable "db_instance_parameters" {
   description = "Map of parameters to configure the database instance resource."
   type = list(object({
@@ -85,7 +91,7 @@ variable "min_capacity" {
 variable "port" {
   description = "The port the instance listens on."
   type        = number
-  default     = 3302
+  default     = 3306
 }
 
 variable "preferred_backup_window" {

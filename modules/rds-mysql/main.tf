@@ -26,7 +26,7 @@ resource "random_password" "db" {
 }
 
 resource "aws_security_group" "db" {
-  count  = var.create_db_instance ? 1 : 0
+  count  = var.create_db_instance && var.create_security_group ? 1 : 0
   name   = var.instance_name
   vpc_id = var.vpc_id
   tags   = local.tags
@@ -98,7 +98,7 @@ module "db" {
   identifier                            = var.instance_name
   instance_class                        = var.instance_type
   iops                                  = var.iops
-  kms_key_id                            = var.kms_key_arn
+  kms_key_id                            = var.kms_key_arn != null ? var.kms_key_arn : (var.kms_key_id != null) ? join("", data.aws_kms_key.db.*.arn) : (var.kms_key_alias != null) ? join("", data.aws_kms_alias.db.*.target_key_arn) : null
   major_engine_version                  = var.major_engine_version
   manage_master_user_password           = var.manage_master_user_password
   max_allocated_storage                 = var.max_allocated_storage
@@ -116,7 +116,7 @@ module "db" {
   subnet_ids                            = var.subnet_ids
   tags                                  = local.tags
   username                              = var.username
-  vpc_security_group_ids                = [join("", aws_security_group.db.*.id)]
+  vpc_security_group_ids                = concat(aws_security_group.db[*].id, var.vpc_security_group_ids)
 }
 
 module "master_secret" {

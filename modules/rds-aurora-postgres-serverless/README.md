@@ -3,7 +3,12 @@
 This terraform module creates an [Aurora Serverless v1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless.html) PostgreSQL cluster. This module extends the functionality of the module
 "terraform-aws-modules/rds-aurora/aws" providing PostgreSQL Serverless specific defaults, including automatic scaling and auto-pause capacity settings.
 
-Note: Aurora Serverless v1 only supports PostgreSQL up to version 10.14/11.13. For newer PostgreSQL engine versions, use the `postgres-aurora-serverless-v2` module instead.
+> **Retired by AWS.** AWS ended support for Aurora Serverless v1 in 2025, so this module cannot create new
+> clusters. It is kept only for reference and migration. Use
+> [rds-aurora-postgres-serverless-v2](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-postgres-serverless-v2)
+> instead.
+
+Note: Aurora Serverless v1 only supports PostgreSQL up to version 10.14/11.13. For newer PostgreSQL engine versions, use the `rds-aurora-postgres-serverless-v2` module instead.
 
 ## Quick Links
  * [AWS Terraform Documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
@@ -12,8 +17,8 @@ Note: Aurora Serverless v1 only supports PostgreSQL up to version 10.14/11.13. F
 ## Example Usage
 ```
 module "db" {
-  source                    = "truemark/database/aws//modules/postgres-aurora-serverless"
-  version                   = "0.0.1"
+  source                    = "truemark/modules/aws//modules/rds-aurora-postgres-serverless"
+  version                   = "~> 0.4"
 
   auto_pause                = true
   database_name             = "dbname"

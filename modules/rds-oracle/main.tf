@@ -1,5 +1,6 @@
 locals {
-  name = lower(var.instance_name != "" ? var.instance_name : var.database_name)
+  license_model = var.license_model != null ? var.license_model : (can(regex("^oracle-se2", var.engine)) ? "license-included" : "bring-your-own-license")
+  name          = lower(var.instance_name != "" ? var.instance_name : var.database_name)
   default_ingress_rules = [
     {
       from_port   = 1521
@@ -85,7 +86,7 @@ module "db" {
   instance_class                  = var.instance_type
   iops                            = var.master_iops
   kms_key_id                      = var.kms_key_id
-  license_model                   = var.license_model
+  license_model                   = local.license_model
   maintenance_window              = var.preferred_maintenance_window
   major_engine_version            = var.major_engine_version
   manage_master_user_password     = var.manage_master_user_password
@@ -176,6 +177,13 @@ resource "aws_db_parameter_group" "db_parameter_group" {
       name         = parameter.value.name
       value        = parameter.value.value
       apply_method = parameter.value.apply_method
+    }
+  }
+
+  lifecycle {
+    precondition {
+      condition     = local.license_model != "license-included" || can(regex("^oracle-se2", var.engine))
+      error_message = "RDS supports the license-included model only for the oracle-se2 engines."
     }
   }
 }
@@ -279,26 +287,30 @@ data "aws_iam_policy_document" "rds_enhanced_monitoring" {
 ################################################################################
 
 resource "aws_db_instance_role_association" "s3_data_archive" {
-  db_instance_identifier = lower(module.db.db_instance_name)
+  count                  = var.archive_bucket_name != null ? 1 : 0
+  db_instance_identifier = module.db.db_instance_identifier
   feature_name           = "S3_INTEGRATION"
-  role_arn               = aws_iam_role.s3_data_archive.arn
+  role_arn               = aws_iam_role.s3_data_archive[0].arn
 }
 
 resource "aws_iam_role" "s3_data_archive" {
+  count              = var.archive_bucket_name != null ? 1 : 0
   name               = "s3-data-archive-${local.name}"
   assume_role_policy = data.aws_iam_policy_document.assume_s3_data_archive_role_policy.json
 }
 
 resource "aws_iam_role_policy_attachment" "s3_data_archive" {
-  role = aws_iam_role.s3_data_archive.name
+  count = var.archive_bucket_name != null ? 1 : 0
+  role  = aws_iam_role.s3_data_archive[0].name
   # The actions the role can execute
-  policy_arn = aws_iam_policy.s3_data_archive.arn
+  policy_arn = aws_iam_policy.s3_data_archive[0].arn
 }
 
 resource "aws_iam_policy" "s3_data_archive" {
+  count       = var.archive_bucket_name != null ? 1 : 0
   name        = "s3-data-archive-${local.name}"
   description = "Terraform managed RDS Instance policy."
-  policy      = data.aws_iam_policy_document.exec_s3_data_archive.json
+  policy      = data.aws_iam_policy_document.exec_s3_data_archive[0].json
 }
 
 data "aws_iam_policy_document" "assume_s3_data_archive_role_policy" {
@@ -317,6 +329,7 @@ data "aws_iam_policy_document" "assume_s3_data_archive_role_policy" {
 }
 
 data "aws_iam_policy_document" "exec_s3_data_archive" {
+  count = var.archive_bucket_name != null ? 1 : 0
   statement {
     actions = [
       "s3:PutObject",

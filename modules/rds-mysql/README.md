@@ -8,14 +8,19 @@ and the ability to create an optional RDS proxy.
 ## Quick Links
  * [AWS Terraform Documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 
+## Migrating from an earlier release
+
+Earlier releases of this module ignored `kms_key_id` and `kms_key_alias`, `create_security_group = false` and
+`vpc_security_group_ids`. They now take effect. Changing the encryption key of an existing instance **replaces the
+instance**, so check the plan before you apply. To keep the current key, set `kms_key_arn` to the key the instance uses.
+
 ## Example Usage
 ```
 module "common_mysql" {
-  source                       = "truemark/rds-mysql/aws"
-  version                      = "1.1.1"
+  source                       = "truemark/modules/aws//modules/rds-mysql"
+  version                      = "~> 0.4"
   allocated_storage            = 400
   auto_minor_version_upgrade   = false
-  create_security_group        = false
   deletion_protection          = false
   egress_cidrs                 = ["0.0.0.0/0"]
   engine_version               = "8.0.32"

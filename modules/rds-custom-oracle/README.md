@@ -3,13 +3,13 @@ This repository creates an Oracle RDS Custom database instance.
 ## Miminal Usage
 ```
 module "db" {
-  source                          = "truemark/aws-rds-custom-oracle/aws"
-  version                         = "0.0.3"
+  source                          = "truemark/modules/aws//modules/rds-custom-oracle"
+  version                         = "~> 0.4"
   
   custom_iam_instance_profile     = "AWSRDSCustomInstanceProfileForRdsCustomInstance"
   engine_version                  = "19.myoraclecustom19_16"
   instance_name                   = "DB_NAME"
-  kms_key_id                      = "join("", data.aws_kms_alias.db.*.target_key_arn)"
+  kms_key_id                      = data.aws_kms_alias.db.target_key_arn
   license_model                   = "bring-your-own-license"
   subnet_ids                      = ["subnet-0613436966e999", "subnet-0613436966ea998"]
   tags = {
@@ -23,8 +23,8 @@ module "db" {
 ## Example Usage
 ```
 module "db" {
-  source                          = "truemark/aws-rds-oracle/aws"
-  version                         = "0.0.12"
+  source                          = "truemark/modules/aws//modules/rds-custom-oracle"
+  version                         = "~> 0.4"
   
   allocated_storage               = 100
   copy_tags_to_snapshot           = true
@@ -45,7 +45,7 @@ module "db" {
   instance_name                   = "INSTANCE_NAME"
   instance_type                   = "db.x2iedn.8xlarge"
   family                          = "19"
-  kms_key_id                      = "join("", data.aws_kms_alias.db.*.target_key_arn)"
+  kms_key_id                      = data.aws_kms_alias.db.target_key_arn
   license_model                   = "bring-your-own-license"
   preferred_maintenance_window    = "sun:12:00-sun:14:00"
   preferred_backup_window         = "03:00-05:00"

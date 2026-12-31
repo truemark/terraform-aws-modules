@@ -3,8 +3,8 @@ This repository creates an Oracle RDS database instance.
 ## Miminal Usage
 ```
 module "db" {
-  source                          = "truemark/aws-rds-oracle/aws"
-  version                         = "0.0.12"
+  source                          = "truemark/modules/aws//modules/rds-oracle"
+  version                         = "~> 0.4"
   
   archive_bucket_name         = "123456789-data-archive"
   instance_name               = "DB_NAME"
@@ -23,31 +23,9 @@ module "db" {
 ## Example Usage
 ```
 module "db" {
-  source                          = "truemark/aws-rds-oracle/aws"
-  version                         = "0.0.1"
+  source                          = "truemark/modules/aws//modules/rds-oracle"
+  version                         = "~> 0.4"
   
-  database_name                   = "DBNAME"
-  allocated_storage               = 100
-  archive_bucket_name             = "my-archive-bucket-name"
-  auto_minor_version_upgrade      = false
-  deletion_protection             = true
-  engine                          = "oracle-se2"
-  engine_version                  = "19.0.0.0.ru-2022-01.rur-2022-01.r1"
-  family                          = "oracle-se2-19"
-  instance_name                   = local.name
-  instance_type                   =  "db.m6i.large" 
-  license_model                   = "bring-your-own-license"
-  major_engine_version            = "19"
-  monitoring_interval             = 60
-  multi_az                        = false
-  random_password_length          = 16
-  skip_final_snapshot             = false
-  subnet_ids                      = [ "subnet-0613436966e999", "subnet-0613436966ea998" ]
-  vpc_id                          = "vpc-0a6c8fae7776adb32"
-  
-    
-  
-
   allocated_storage               = 100
   auto_minor_version_upgrade      = false
   archive_bucket_name             = "my-archive-bucket-name"

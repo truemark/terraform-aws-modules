@@ -1,4 +1,6 @@
 locals {
+  master_password = var.master_password != null ? var.master_password : random_password.master_password.result
+
   instances = {
     for n in range(1, var.replica_count + 2) :
     n => merge(
@@ -7,7 +9,7 @@ locals {
         identifier                 = "${var.name}-${n}"
         instance_class             = var.instance_class
         publicly_accessible        = false
-        db_parameter_group_name    = var.db_parameter_group_name == null ? element(aws_db_parameter_group.db.*.name, 0) : var.db_parameter_group_name
+        db_parameter_group_name    = var.db_parameter_group_name == null ? one(aws_db_parameter_group.db[*].name) : var.db_parameter_group_name
         auto_minor_version_upgrade = var.auto_minor_version_upgrade
         ca_cert_identifier         = var.ca_cert_identifier
         monitoring_interval        = 60
@@ -82,11 +84,13 @@ module "db" {
   apply_immediately                             = var.apply_immediately
   allow_major_version_upgrade                   = var.allow_major_version_upgrade
   backup_retention_period                       = var.backup_retention_period
+  cluster_parameter_group_name                  = var.rds_cluster_parameter_group_name == null ? one(aws_rds_cluster_parameter_group.db[*].name) : var.rds_cluster_parameter_group_name
   cluster_performance_insights_enabled          = var.performance_insights_enabled
   cluster_performance_insights_kms_key_id       = var.performance_insights_kms_key_id
   cluster_performance_insights_retention_period = var.performance_insights_retention_period
   cluster_tags                                  = var.cluster_tags
   copy_tags_to_snapshot                         = var.copy_tags_to_snapshot
+  create                                        = var.create
   create_db_subnet_group                        = var.create_db_subnet_group
   create_security_group                         = var.create_security_group
   database_name                                 = var.database_name
@@ -98,6 +102,8 @@ module "db" {
   instances                                     = local.instances
   kms_key_id                                    = var.kms_key_id
   manage_master_user_password                   = var.manage_master_user_password
+  master_password_wo                            = var.manage_master_user_password ? null : local.master_password
+  master_password_wo_version                    = var.manage_master_user_password ? null : var.master_password_version
   master_username                               = var.master_username
   name                                          = var.name
   preferred_backup_window                       = var.preferred_backup_window
@@ -140,7 +146,7 @@ resource "aws_ram_resource_share" "db" {
 }
 
 resource "aws_secretsmanager_secret" "db" {
-  count       = var.create && var.manage_master_user_password ? 0 : 1
+  count       = var.create && !var.manage_master_user_password ? 1 : 0
   name_prefix = var.master_password_secret_name_prefix == null ? "database/${var.name}/master-" : var.master_password_secret_name_prefix
   description = "Master password for ${var.name}"
   tags        = merge(local.tags, var.password_secret_tags)
@@ -149,14 +155,14 @@ resource "aws_secretsmanager_secret" "db" {
 
 # In version 10.x of the terraform-aws-modules/rds-aurora/aws module, the cluster_master_password output was removed (breaking change from v9.x).
 resource "aws_secretsmanager_secret_version" "db" {
-  count     = var.create && var.manage_master_user_password ? 0 : 1
+  count     = var.create && !var.manage_master_user_password ? 1 : 0
   secret_id = aws_secretsmanager_secret.db[count.index].id
   secret_string = jsonencode({
     host     = module.db.cluster_endpoint
     port     = module.db.cluster_port
     dbname   = module.db.cluster_database_name
     username = module.db.cluster_master_username
-    password = var.manage_master_user_password ? "" : (var.master_password != null ? var.master_password : random_password.master_password.result)
+    password = local.master_password
   })
 
 }
@@ -175,9 +181,10 @@ module "proxy" {
   source                = "../rds-proxy"
   create_proxy          = var.create_proxy
   name                  = var.name
-  secret_arns           = concat([aws_secretsmanager_secret.db[count.index].arn], var.proxy_secret_arns)
+  secret_arns           = concat([var.manage_master_user_password ? module.db.cluster_master_user_secret[0].secret_arn : aws_secretsmanager_secret.db[0].arn], var.proxy_secret_arns)
   subnets               = var.subnets
   vpc_id                = var.vpc_id
+  allowed_cidr_blocks   = var.ingress_cidrs
   debug_logging         = var.proxy_debug_logging
   idle_client_timeout   = var.proxy_idle_client_timeout
   require_tls           = var.proxy_require_tls

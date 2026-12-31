@@ -6,15 +6,21 @@ This terraform module creates a provisioned RDS instance with PostgreSQL compati
 ## Quick Links
  * [AWS Terraform Documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 
+## Migrating from an earlier release
+
+Earlier releases of this module ignored `create_security_group = false` and `vpc_security_group_ids`. They now take
+effect, so check the plan before you apply.
+
 ## Example Usage
 ```
 module "db" {
-  source                       = "truemark/database/aws//modules/postgres"
-  version                      = "0.0.9"
+  source                       = "truemark/modules/aws//modules/rds-postgres"
+  version                      = "~> 0.4"
 
   allocated_storage            = 20
   engine_version               = "16.2"
   database_name                = "dbname"
+  instance_name                = "example"
   instance_type                = "db.t3.large"
   max_allocated_storage        = 500
   storage_type                 = "gp3"

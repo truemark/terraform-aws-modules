@@ -29,6 +29,7 @@ locals {
       description = "Allow application access on port 1140"
     }
   ]
+  master_password = var.password != null ? var.password : random_password.root_password.result
   tags = merge(var.tags,
     {
       "automation:component-id"     = "rds-custom-oracle",
@@ -69,7 +70,7 @@ module "db" {
   backup_retention_period     = var.backup_retention_period
   ca_cert_identifier          = var.ca_cert_identifier
   copy_tags_to_snapshot       = var.copy_tags_to_snapshot
-  create_db_option_group      = var.create_db_option_group # not used in custom set to false
+  create_db_option_group      = var.create_db_option_group
   create_db_subnet_group      = var.create_db_subnet_group
   custom_iam_instance_profile = var.custom_iam_instance_profile
   db_instance_tags            = local.tags
@@ -88,10 +89,10 @@ module "db" {
   maintenance_window          = var.preferred_maintenance_window
   major_engine_version        = var.major_engine_version
   manage_master_user_password = false # not supported in custom
-  option_group_name           = var.instance_name
+  option_group_name           = var.create_db_option_group ? var.instance_name : var.option_group_name
   options                     = var.db_options
   option_group_description    = var.option_group_description
-  password                    = var.store_master_password_as_secret ? random_password.root_password.result : null
+  password                    = local.master_password
   skip_final_snapshot         = var.skip_final_snapshot
   snapshot_identifier         = var.snapshot_identifier
   storage_encrypted           = true
@@ -121,7 +122,7 @@ resource "aws_secretsmanager_secret_version" "db" {
   secret_id = aws_secretsmanager_secret.db[count.index].id
   secret_string = jsonencode({
     "username"       = var.master_username
-    "password"       = var.password != null ? var.password : random_password.root_password.result
+    "password"       = local.master_password
     "host"           = module.db.db_instance_address
     "port"           = module.db.db_instance_port
     "dbname"         = module.db.db_instance_name

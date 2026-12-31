@@ -312,3 +312,9 @@ variable "promotion_tier" {
   type        = number
   default     = 1
 }
+
+variable "master_password_version" {
+  description = "Increment this value to apply a changed master password to an existing cluster. The password is write-only, so Terraform cannot detect the change itself. Only used when manage_master_user_password is false."
+  type        = number
+  default     = 1
+}

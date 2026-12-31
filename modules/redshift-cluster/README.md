@@ -5,8 +5,7 @@ dedicated security group, IAM service role, and a Secrets Manager secret holding
 in this repo, this module manages the `aws_redshift_cluster` resource directly rather than wrapping a community module.
 
 ## Known Limitations
-* The security group (`redshift-sg`) and IAM role (`RedshiftServiceRole`) names are hardcoded rather than derived from `cluster_identifier`.
-  Creating more than one cluster with this module in the same AWS account will fail on the IAM role name collision.
+* No client can connect by default. Set `ingress_cidrs` or `ingress_security_group_ids` to allow access.
 * Resource tags are hardcoded (`Environment = "dev"`, `Project = "redshift-cluster"`). There is currently no `tags` input variable.
 * `admin_user`, `allow_version_upgrade`, `cluster_type`, `engine_version`, and `publicly_accessible` are declared as input variables but are not
   currently wired into the `aws_redshift_cluster` resource. `cluster_type` is derived from `number_of_nodes` instead, and `publicly_accessible`
@@ -24,6 +23,7 @@ module "db" {
 
   cluster_identifier  = "analytics-cluster"
   database_name       = "analytics"
+  ingress_cidrs       = ["10.0.0.0/16"]
   master_username     = "admin"
   node_type           = "ra3.large"
   number_of_nodes     = 2
@@ -41,6 +41,8 @@ The following parameters are supported:
 * cluster_type
 * database_name
 * engine_version
+* ingress_cidrs
+* ingress_security_group_ids
 * master_username
 * node_type
 * number_of_nodes

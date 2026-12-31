@@ -25,7 +25,7 @@ resource "random_password" "db" {
   special = false
 }
 resource "aws_security_group" "db" {
-  count  = var.create_db_instance ? 1 : 0
+  count  = var.create_db_instance && var.create_security_group ? 1 : 0
   name   = var.instance_name
   vpc_id = var.vpc_id
   tags   = local.tags
@@ -111,7 +111,7 @@ module "db" {
   subnet_ids                            = var.subnet_ids
   tags                                  = local.tags
   username                              = var.username
-  vpc_security_group_ids                = [join("", aws_security_group.db.*.id)]
+  vpc_security_group_ids                = concat(aws_security_group.db[*].id, var.vpc_security_group_ids)
 }
 module "master_secret" {
   source  = "truemark/rds-secret/aws"
@@ -174,7 +174,7 @@ resource "aws_db_instance" "replica" {
   storage_encrypted                     = true
   storage_throughput                    = var.storage_throughput
   storage_type                          = var.storage_type
-  vpc_security_group_ids                = [join("", aws_security_group.db.*.id)]
+  vpc_security_group_ids                = concat(aws_security_group.db[*].id, var.vpc_security_group_ids)
 
   tags = merge(local.tags, var.db_instance_tags, {
     "Name" = "${var.instance_name}-replica-${count.index + 1}"

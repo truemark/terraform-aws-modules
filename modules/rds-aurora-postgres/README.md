@@ -11,8 +11,8 @@ and the ability to create an optional RDS proxy.
 ## Example Usage
 ```
 module "db" {
-  source                          = "truemark/database/aws//modules/aurora-postgres"
-  version                         = "0.0.4"
+  source                          = "truemark/modules/aws//modules/rds-aurora-postgres"
+  version                         = "~> 0.4"
   database_name                   = "dbname"
   deletion_protection             = true
   engine_version                  = "14.6"
@@ -52,6 +52,7 @@ The following parameters are supported:
 * manage_master_user_password
 * master_password
 * master_password_secret_name_prefix
+* master_password_version
 * master_user_secret_kms_key_id
 * master_username
 * name

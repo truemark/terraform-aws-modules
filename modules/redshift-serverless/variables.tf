@@ -49,3 +49,15 @@ variable "publicly_accessible" {
   default     = false
   description = "Can workgroup can be accessed from a public network.)"
 }
+
+variable "ingress_cidrs" {
+  type        = list(string)
+  default     = []
+  description = "CIDR blocks allowed to connect to Redshift. Defaults to none."
+}
+
+variable "ingress_security_group_ids" {
+  type        = list(string)
+  default     = []
+  description = "Security group IDs allowed to connect to Redshift. Defaults to none."
+}

@@ -15,6 +15,12 @@ variable "cluster_identifier" {
   type        = string
 }
 
+variable "database_name" {
+  description = "Name of the initial database. Defaults to cluster_identifier with hyphens replaced by underscores, because Aurora does not allow hyphens in a database name."
+  type        = string
+  default     = null
+}
+
 variable "db_instance_parameters" {
   description = "Map of parameters to configure the database instance resource."
   type = list(object({
@@ -44,7 +50,7 @@ variable "egress_cidr_blocks" {
 
 variable "family" {
   description = "The database family of the instance and parameter group."
-  default     = "aurora-postgresql13"
+  default     = "aurora-postgresql15"
 }
 
 variable "ingress_cidr_blocks" {

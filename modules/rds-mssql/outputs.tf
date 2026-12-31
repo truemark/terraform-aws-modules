@@ -71,7 +71,7 @@ output "db_instance_username" {
 
 output "db_parameter_group_arn" {
   description = "The ARN of the db parameter group"
-  value       = aws_db_parameter_group.db_parameter_group.*.id
+  value       = aws_db_parameter_group.db_parameter_group.*.arn
 }
 
 output "db_parameter_group_id" {

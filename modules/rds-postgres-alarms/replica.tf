@@ -300,7 +300,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_maximum_used_transaction_ids_hig
 # Single Instance anomaly alarms
 # WriteIOPS is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_write_iops" {
-  count                     = var.create_anomaly_alarms && var.create_replica_write_iops_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_iops_anomaly_alarm ? 1 : 0
   actions_enabled           = false
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "WriteIOPS anomaly on replica detected. Examine replication lag."
@@ -338,7 +338,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_iops" {
 
 # WriteThroughput is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_write_throughput" {
-  count                     = var.create_anomaly_alarms && var.create_replica_write_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = false
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Write throughput anomaly on replica detected. Examine replication lag."
@@ -376,7 +376,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_throughput" {
 
 # WriteLatency is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_write_latency" {
-  count                     = var.create_anomaly_alarms && var.create_replica_write_latency_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_latency_anomaly_alarm ? 1 : 0
   actions_enabled           = false
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Write throughput anomaly on replica detected. Examine replication lag."
@@ -414,7 +414,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_latency" {
 
 # ReadIOPS is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_read_iops" {
-  count                     = var.create_anomaly_alarms && var.create_replica_read_iops_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_iops_anomaly_alarm ? 1 : 0
   actions_enabled           = false
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "ReadIOPS anomaly on replica detected. Examine replication lag."
@@ -452,7 +452,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_iops" {
 
 # ReadThroughput is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_read_throughput" {
-  count                     = local.create_replica && var.create_replica_read_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = false
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Read throughput anomaly on replica detected. Examine replication lag."
@@ -490,7 +490,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_throughput" {
 
 # ReadLatency is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_read_latency" {
-  count                     = var.create_anomaly_alarms && var.create_replica_read_latency_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_latency_anomaly_alarm ? 1 : 0
   actions_enabled           = false
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Read latency anomaly on replica detected. Examine replication lag."
@@ -528,7 +528,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_latency" {
 
 # DBLoadCPU replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_load_cpu" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_load_cpu_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_load_cpu_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DBLoadCPU anomaly on replica detected. Examine replication lag."
@@ -566,7 +566,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_load_cpu" {
 
 # DBLoadNonCPU replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_load_non_cpu" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_load_non_cpu_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_load_non_cpu_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DBLoadNonCPU anomaly on replica detected. Examine replication lag."
@@ -604,7 +604,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_load_non_cpu" {
 
 # DBLoad replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_load" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_load_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_load_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DBLoad anomaly on replica detected. Examine replication lag."
@@ -642,7 +642,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_load" {
 
 # CheckpointLag replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_checkpoint_lag" {
-  count                     = var.create_anomaly_alarms && var.create_replica_checkpoint_lag_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_checkpoint_lag_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "CheckpointLag anomaly on replica detected. Examine replication lag."
@@ -680,7 +680,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_checkpoint_lag" {
 
 # CPUUtilization anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_cpu_utilization_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_cpu_utilization_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_cpu_utilization_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "CPUUtilization anomaly detected."
@@ -710,7 +710,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_cpu_utilization_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -718,7 +718,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_cpu_utilization_anomaly" {
 
 # DatabaseConnections anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_connections_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_connections_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_connections_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DatabaseConnections anomaly detected."
@@ -748,7 +748,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_connections_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -756,7 +756,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_connections_anomaly" {
 
 # DBLoad anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_load_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_load_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_load_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DBLoad anomaly detected."
@@ -786,7 +786,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_load_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -794,7 +794,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_load_anomaly" {
 
 # DBLoadCPU anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_load_cpu_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_load_cpu_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_load_cpu_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DBLoadCPU anomaly detected."
@@ -824,7 +824,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_load_cpu_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -832,7 +832,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_load_cpu_anomaly" {
 
 # DBLoadNonCPU anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_non_load_cpu_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_non_load_cpu_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_non_load_cpu_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DBLoadNonCPU anomaly detected."
@@ -862,7 +862,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_non_load_cpu_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -870,7 +870,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_non_load_cpu_anomaly" {
 
 # DiskQueueDepth anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_disk_queue_depth_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_disk_queue_depth_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_disk_queue_depth_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DiskQueueDepth anomaly detected."
@@ -900,7 +900,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_disk_queue_depth_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -908,7 +908,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_disk_queue_depth_anomaly" {
 
 # FreeableMemory anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_freeable_memory_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_freeable_memory_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_freeable_memory_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "FreeableMemory anomaly detected."
@@ -938,7 +938,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_freeable_memory_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -946,7 +946,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_freeable_memory_anomaly" {
 
 # FreeStorageSpace anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_free_storage_space_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_free_storage_space_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_free_storage_space_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "FreeStorageSpace anomaly detected."
@@ -976,7 +976,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_free_storage_space_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -984,7 +984,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_free_storage_space_anomaly" {
 
 # MaximumUsedTransactionIDs anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_maximum_used_transaction_ids" {
-  count                     = var.create_anomaly_alarms && var.create_replica_maximum_used_transaction_ids_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_maximum_used_transaction_ids_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "MaximumUsedTransactionIDs anomaly detected."
@@ -1014,7 +1014,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_maximum_used_transaction_ids" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1022,7 +1022,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_maximum_used_transaction_ids" {
 
 # NetworkReceiveThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_network_receive_throughput_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_network_receive_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_network_receive_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "NetworkReceiveThroughput anomaly detected."
@@ -1052,7 +1052,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_network_receive_throughput_anoma
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1060,7 +1060,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_network_receive_throughput_anoma
 
 # NetworkTransmitThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_network_transmit_throughput_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_network_transmit_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_network_transmit_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "NetworkTransmitThroughput anomaly detected."
@@ -1090,7 +1090,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_network_transmit_throughput_anom
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1098,7 +1098,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_network_transmit_throughput_anom
 
 # ReadIOPS anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_read_iops_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_read_iops_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_iops_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "ReadIOPS anomaly detected."
@@ -1128,7 +1128,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_iops_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1136,7 +1136,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_iops_anomaly" {
 
 # ReadLatency anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_read_latency_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_read_latency_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_latency_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "ReadLatency anomaly detected."
@@ -1166,7 +1166,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_latency_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1174,7 +1174,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_latency_anomaly" {
 
 # ReadThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_read_throughput_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_read_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "ReadThroughput anomaly detected."
@@ -1204,7 +1204,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_throughput_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1212,7 +1212,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_throughput_anomaly" {
 
 # SwapUsage anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_swap_usage_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_swap_usage_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_swap_usage_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "SwapUsage anomaly detected."
@@ -1242,7 +1242,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_swap_usage_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1250,7 +1250,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_swap_usage_anomaly" {
 
 # TransactionLogsGeneration anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_generation_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_transaction_logs_generation_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_transaction_logs_generation_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "TransactionLogsGeneration anomaly detected."
@@ -1280,7 +1280,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_generation_anom
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1288,7 +1288,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_generation_anom
 
 # TransactionLogsDiskUsage anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_disk_usage_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_transaction_logs_disk_usage_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_transaction_logs_disk_usage_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "TransactionLogsDiskUsage anomaly detected."
@@ -1318,7 +1318,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_disk_usage_anom
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1326,7 +1326,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_disk_usage_anom
 
 # WriteIOPS anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_write_iops_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_write_iops_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_iops_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "WriteIOPS anomaly detected."
@@ -1356,7 +1356,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_iops_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1364,7 +1364,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_iops_anomaly" {
 
 # WriteLatency anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_write_latency_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_write_latency_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_latency_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "WriteLatency anomaly detected."
@@ -1394,7 +1394,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_latency_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1402,7 +1402,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_latency_anomaly" {
 
 # WriteThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_write_throughput_anomaly" {
-  count                     = var.create_anomaly_alarms && var.create_replica_write_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "WriteThroughput anomaly detected."
@@ -1432,7 +1432,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_throughput_anomaly" {
       stat        = "Maximum"
 
       dimensions = {
-        DBInstanceIdentifier = var.db_instance_id
+        DBInstanceIdentifier = var.replica_db_instance_id
       }
     }
   }
@@ -1461,7 +1461,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_checkpoint_lag_high" {
 
 # OldestReplicationSlotLag replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_oldest_replication_slot_lag" {
-  count                     = var.create_anomaly_alarms && var.create_replica_oldest_replication_slot_lag_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_oldest_replication_slot_lag_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "OldestReplicationSlotLag anomaly on replica detected. Examine replication lag."
@@ -1499,7 +1499,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_oldest_replication_slot_lag" {
 
 # DatabaseConnections replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_db_connections" {
-  count                     = var.create_anomaly_alarms && var.create_replica_db_connections_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_connections_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DatabaseConnections anomaly on replica detected. Examine replication lag."
@@ -1537,7 +1537,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_db_connections" {
 
 # FreeableMemory replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_freeable_memory" {
-  count                     = var.create_anomaly_alarms && var.create_replica_freeable_memory_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_freeable_memory_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "FreeableMemory anomaly on replica detected. Examine replication lag."
@@ -1575,7 +1575,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_freeable_memory" {
 
 # SwapUsage replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_swap_usage" {
-  count                     = var.create_anomaly_alarms && var.create_replica_swap_usage_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_swap_usage_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "SwapUsage anomaly on replica detected. Examine replication lag."
@@ -1613,7 +1613,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_swap_usage" {
 
 # FreeStorageSpace replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_free_storage_space" {
-  count                     = var.create_anomaly_alarms && var.create_replica_free_storage_space_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_free_storage_space_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "FreeStorageSpace anomaly on replica detected. Examine replication lag."
@@ -1651,7 +1651,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_free_storage_space" {
 
 # DiskQueueDepth replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_disk_queue_depth" {
-  count                     = var.create_anomaly_alarms && var.create_replica_disk_queue_depth_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_disk_queue_depth_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "DiskQueueDepth anomaly on replica detected. Examine replication lag."
@@ -1689,7 +1689,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_disk_queue_depth" {
 
 # NetworkTransmitThroughput replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_network_transmit_throughput" {
-  count                     = var.create_anomaly_alarms && var.create_replica_network_transmit_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_network_transmit_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "NetworkTransmitThroughput anomaly on replica detected. Examine replication lag."
@@ -1727,7 +1727,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_network_transmit_throughput" {
 
 # NetworkReceiveThroughput replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_network_receive_throughput" {
-  count                     = var.create_anomaly_alarms && var.create_replica_network_receive_throughput_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_network_receive_throughput_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "NetworkReceiveThroughput anomaly on replica detected. Examine replication lag."
@@ -1765,7 +1765,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_network_receive_throughput" {
 
 # TransactionLogsGeneration replica anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_generation" {
-  count                     = var.create_anomaly_alarms && var.create_replica_transaction_logs_generation_anomaly_alarm ? 1 : 0
+  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_transaction_logs_generation_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "TransactionLogsGeneration anomaly on replica detected. Examine replication lag."

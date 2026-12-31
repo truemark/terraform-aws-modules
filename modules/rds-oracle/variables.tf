@@ -130,7 +130,7 @@ variable "db_parameter_group_tags" {
 variable "db_parameters" {
   description = "Map of parameters to use in the aws_db_parameter_group resource"
   type        = list(map(any))
-  default     = [{}]
+  default     = []
 }
 
 variable "db_subnet_group_name" {
@@ -205,9 +205,9 @@ variable "kms_key_id" {
 }
 
 variable "license_model" {
-  description = "The licensing model for Oracle on RDS."
+  description = "The licensing model for Oracle on RDS. Defaults to license-included for oracle-se2 engines and bring-your-own-license for all others."
   type        = string
-  default     = "license-included"
+  default     = null
 }
 
 variable "major_engine_version" {

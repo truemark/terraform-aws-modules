@@ -1,27 +1,5 @@
-**terraform-aws-aurora-alarms**
-This repo creates alarms specific to an Aurora RDS cluster. 
+# rds-aurora-alarms example
 
-## Example Usage
-```
-module "cluster_alarms" {
-  source                    = "truemark/modules/aws//modules/rds-aurora-alarms"
-  version                   = "~> 0.4"
-  db_cluster_id             = module.essentialist.cluster_id
-  db_cluster_members        = module.essentialist.cluster_members
-  sns_topic_name            = "SNSAlerts"
-  tags                      = local.tags
-  cpu_utilization_threshold = 95
-  swap_usage_threshold      = 2147483648
-  disk_queue_depth_evaluation_periods = 10
-}
-```
-## Parameters
-The following parameters are supported:
+Creates CloudWatch alarms for an existing Aurora cluster.
 
-- cpu_utilization_threshold
-- db_cluster_id
-- db_cluster_members
-- disk_queue_depth_evaluation_periods
-- sns_topic_name
-- swap_usage_threshold
-- tags
+See the [rds-aurora-alarms module](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-alarms).

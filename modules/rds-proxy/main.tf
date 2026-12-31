@@ -23,19 +23,9 @@ data "aws_iam_policy_document" "proxy" {
     sid    = "AllowSecret"
     effect = "Allow"
     actions = [
-      "secretsmanager:*"
+      "secretsmanager:GetSecretValue"
     ]
     resources = var.secret_arns
-  }
-  statement {
-    sid    = "AllowList"
-    effect = "Allow"
-    actions = [
-      "secretsmanager:GetRandomPassword",
-      "secretsmanager:CreateSecret",
-      "secretsmanager:ListSecrets"
-    ]
-    resources = ["*"]
   }
   statement {
     sid    = "AllowDecrypt"
@@ -43,7 +33,13 @@ data "aws_iam_policy_document" "proxy" {
     actions = [
       "kms:Decrypt"
     ]
+    # The keys are not known here, so limit decryption to Secrets Manager requests.
     resources = ["*"]
+    condition {
+      test     = "StringLike"
+      variable = "kms:ViaService"
+      values   = ["secretsmanager.*.amazonaws.com"]
+    }
   }
 }
 
@@ -79,7 +75,7 @@ resource "aws_security_group_rule" "default_ingress" {
   to_port                  = var.engine_family == "POSTGRESQL" ? 5432 : 3306
   protocol                 = "tcp"
   source_security_group_id = element(var.allowed_security_groups, count.index)
-  security_group_id        = aws_security_group.proxy[count.index].id
+  security_group_id        = aws_security_group.proxy[0].id
 }
 
 resource "aws_security_group_rule" "cidr_ingress" {

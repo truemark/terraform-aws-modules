@@ -15,7 +15,8 @@ terraform {
 # IAM Role for Redshift
 # -----------------------
 resource "aws_iam_role" "redshift_serverless_role" {
-  name = "RedshiftServerlessRole"
+  # IAM role names are limited to 64 characters.
+  name = substr("${var.namespace_name}-redshift-serverless-role", 0, 64)
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17",
@@ -77,11 +78,15 @@ resource "aws_security_group" "redshift_security_group" {
   description = "Allow Redshift Serverless access"
   vpc_id      = var.vpc_id
 
-  ingress {
-    from_port   = 5439
-    to_port     = 5439
-    protocol    = "tcp"
-    cidr_blocks = ["10.8.0.0/16"]
+  dynamic "ingress" {
+    for_each = length(var.ingress_cidrs) + length(var.ingress_security_group_ids) > 0 ? [1] : []
+    content {
+      from_port       = 5439
+      to_port         = 5439
+      protocol        = "tcp"
+      cidr_blocks     = var.ingress_cidrs
+      security_groups = var.ingress_security_group_ids
+    }
   }
 
   egress {

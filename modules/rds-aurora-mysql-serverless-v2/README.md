@@ -6,6 +6,7 @@ The following parameters are supported:
 
 - cluster_engine_mode
 - cluster_identifier
+- database_name
 - db_instance_parameters
 - db_parameter_group_tags
 - deletion_protection
@@ -82,8 +83,8 @@ locals {
 }
 
 module "db" {
-  source                = "truemark/database/aws//modules/mysql-aurora-serverless-v2"
-  version               = ">=0"
+  source                = "truemark/modules/aws//modules/rds-aurora-mysql-serverless-v2"
+  version               = "~> 0.4"
   cluster_identifier    = local.cluster_name
   deletion_protection   = false
   engine_version        = "8.0.mysql_aurora.3.07.0"

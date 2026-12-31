@@ -1,4 +1,5 @@
 locals {
+  database_name = var.database_name != null ? var.database_name : replace(var.cluster_identifier, "-", "_")
   tags = merge(var.tags,
     {
       "automation:component-id"     = "rds-aurora-mysql-serverless-v2",
@@ -24,7 +25,8 @@ resource "aws_rds_cluster" "cluster" {
   engine                           = data.aws_rds_engine_version.mysql.engine
   engine_mode                      = var.cluster_engine_mode
   engine_version                   = var.engine_version
-  database_name                    = var.cluster_identifier
+  database_name                    = local.database_name
+  port                             = var.port
   deletion_protection              = var.deletion_protection
   kms_key_id                       = data.aws_kms_key.db.arn
   storage_encrypted                = true
@@ -64,7 +66,7 @@ resource "aws_rds_cluster_instance" "reader" {
   promotion_tier          = 2
   cluster_identifier      = aws_rds_cluster.cluster.cluster_identifier
   identifier_prefix       = "${aws_rds_cluster.cluster.cluster_identifier}-"
-  instance_class          = var.reader_engine_mode == "provisioned" ? var.writer_instance_class : var.reader_engine_mode
+  instance_class          = var.reader_engine_mode == "provisioned" ? var.reader_instance_class : var.reader_engine_mode
   engine                  = aws_rds_cluster.cluster.engine
   engine_version          = aws_rds_cluster.cluster.engine_version
   db_subnet_group_name    = aws_db_subnet_group.cluster.name
@@ -118,7 +120,7 @@ resource "aws_secretsmanager_secret_version" "db" {
   secret_string = jsonencode({
     host     = aws_rds_cluster.cluster.endpoint
     port     = aws_rds_cluster.cluster.port
-    dbname   = aws_rds_cluster.cluster.cluster_identifier
+    dbname   = aws_rds_cluster.cluster.database_name
     username = aws_rds_cluster.cluster.master_username
     password = random_password.db.result
 
@@ -139,13 +141,6 @@ resource "aws_security_group" "db" {
     from_port   = var.port
     to_port     = var.port
     protocol    = "tcp"
-    cidr_blocks = var.ingress_cidr_blocks
-  }
-
-  ingress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = -1
     cidr_blocks = var.ingress_cidr_blocks
   }
 

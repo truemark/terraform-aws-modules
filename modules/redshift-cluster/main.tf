@@ -27,15 +27,19 @@ resource "null_resource" "subnet_validation" {
 
 # ----------- Security Group -----------
 resource "aws_security_group" "redshift_sg" {
-  name        = "redshift-sg"
-  description = "Allow Redshift access from 10.8.0.0/16"
+  name        = "${var.cluster_identifier}-redshift"
+  description = "Allow Redshift access"
   vpc_id      = var.vpc_id
 
-  ingress {
-    from_port   = 5439
-    to_port     = 5439
-    protocol    = "tcp"
-    cidr_blocks = ["10.8.0.0/16"]
+  dynamic "ingress" {
+    for_each = length(var.ingress_cidrs) + length(var.ingress_security_group_ids) > 0 ? [1] : []
+    content {
+      from_port       = var.port
+      to_port         = var.port
+      protocol        = "tcp"
+      cidr_blocks     = var.ingress_cidrs
+      security_groups = var.ingress_security_group_ids
+    }
   }
 
   egress {
@@ -44,11 +48,17 @@ resource "aws_security_group" "redshift_sg" {
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
+
+  # A security group cannot be deleted while the cluster still uses it.
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 # ----------- IAM Role for Redshift -----------
 resource "aws_iam_role" "redshift_role" {
-  name = "RedshiftServiceRole"
+  # IAM role names are limited to 64 characters.
+  name = substr("${var.cluster_identifier}-redshift-role", 0, 64)
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17",
@@ -82,8 +92,11 @@ resource "aws_iam_role_policy_attachment" "redshift_admin" {
 
 # ----------- Secrets Manager -----------
 resource "random_password" "redshift_password" {
-  length  = 16
-  special = false
+  length      = 16
+  special     = false
+  min_numeric = 1
+  min_upper   = 1
+  min_lower   = 1
 }
 
 resource "aws_secretsmanager_secret" "redshift_password" {

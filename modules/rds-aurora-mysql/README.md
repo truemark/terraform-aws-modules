@@ -11,8 +11,8 @@ and the ability to create an optional RDS proxy.
 ## Example Usage
 ```
 module "db" {
-  source              = "truemark/rds-aurora-mysql/aws"
-  version             = "0.0.5"
+  source              = "truemark/modules/aws//modules/rds-aurora-mysql"
+  version             = "~> 0.4"
 
   auto_minor_version_upgrade      = false
   ca_cert_identifier              = "rds-ca-rsa2048-g1"
@@ -26,9 +26,7 @@ module "db" {
   master_username                 = "admin"
   name                            = local.name
   replica_count                   = local.environment == "prod" ? 1 : 0
-  security_group_rules            = local.security_group_rules
   skip_final_snapshot             = true
-  store_master_password_as_secret = false
   subnets                         = local.subnets
   tags                            = local.tags
   vpc_id                          = local.vpc_id

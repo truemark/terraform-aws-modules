@@ -4,6 +4,7 @@ This repo generates an [Aurora Serverless v2](https://docs.aws.amazon.com/Amazon
 
 - cluster_engine_mode
 - cluster_identifier
+- database_name
 - db_instance_parameters
 - db_parameter_group_tags
 - deletion_protection
@@ -79,8 +80,8 @@ locals {
 }
 
 module "db" {
-  source                  = "truemark/rds-aurora-postgres-serverless-v2/aws"
-  version                 = "0.0.3"
+  source                  = "truemark/modules/aws//modules/rds-aurora-postgres-serverless-v2"
+  version                 = "~> 0.4"
   cluster_identifier      = local.cluster_name
   db_instance_parameters  = local.db_instance_parameters
   family                  = "aurora-postgresql14"
@@ -95,14 +96,5 @@ module "db" {
   vpc_id                  = module.vpc_and_subnet_lookup.services_vpc_id
   writer_instance_class   = "db.serverless"
   writer_instance_count   = 1
-}
-
-module "alarms" {
-  # source = "truemark/aurora-serverless-postgres-alarms/aws"
-  source             = "/Users/lisakoivu/tm/terraform-aws-aurora-serverless-postgres-alarms"
-  actions_enabled    = false
-  cluster_identifier = module.db.cluster_identifier
-  sns_topic_name     = "CenterGaugeAlerts"
-  tags               = local.tags
 }
 ```
