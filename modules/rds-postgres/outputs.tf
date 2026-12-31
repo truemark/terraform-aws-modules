@@ -66,6 +66,7 @@ output "db_subnet_group_id" {
 output "master_secret" {
   description = "Master secret"
   value       = module.master_secret
+  sensitive   = true
 }
 output "replica_instance_ids" {
   description = "List of replica instance ids"

@@ -160,6 +160,13 @@ resource "aws_db_instance" "read_replica" {
   }
 
   depends_on = [time_sleep.wait_for_master]
+
+  lifecycle {
+    precondition {
+      condition     = !var.manage_master_user_password
+      error_message = "RDS cannot create a read replica of an instance whose master password it manages. Set manage_master_user_password to false."
+    }
+  }
 }
 
 #-----------------------------------------------------------------------------

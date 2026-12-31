@@ -23,7 +23,7 @@ resource "aws_iam_role" "redshift_serverless_role" {
     Statement = [{
       Effect = "Allow",
       Principal = {
-        Service = "redshift.amazonaws.com"
+        Service = ["redshift.amazonaws.com", "redshift-serverless.amazonaws.com"]
       },
       Action = "sts:AssumeRole"
     }]

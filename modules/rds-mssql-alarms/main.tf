@@ -38,6 +38,7 @@ resource "aws_db_event_subscription" "instance_sub" {
 #------------------------------------------------------------------------------
 # Define all alarms.
 resource "aws_cloudwatch_metric_alarm" "cpu_utilization_high" {
+  count                     = var.create_cpu_utilization_high ? 1 : 0
   actions_enabled           = var.cpu_utilization_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_cpu_utilization_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -59,6 +60,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_utilization_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_high" {
+  count                     = var.create_disk_queue_depth_high ? 1 : 0
   actions_enabled           = var.disk_queue_depth_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_disk_queue_depth_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -80,6 +82,7 @@ resource "aws_cloudwatch_metric_alarm" "disk_queue_depth_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "freeable_memory_low" {
+  count                     = var.create_freeable_memory_low ? 1 : 0
   actions_enabled           = var.freeable_memory_low_actions_enabled
   alarm_name                = "${var.db_instance_id}_freeable_memory_low_static"
   comparison_operator       = "LessThanThreshold"
@@ -101,6 +104,7 @@ resource "aws_cloudwatch_metric_alarm" "freeable_memory_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "free_storage_space_low" {
+  count               = var.create_free_storage_space_low ? 1 : 0
   actions_enabled     = var.free_storage_space_low_actions_enabled
   alarm_name          = "${var.db_instance_id}_free_storage_space_low_static"
   comparison_operator = "LessThanThreshold"
@@ -120,6 +124,7 @@ resource "aws_cloudwatch_metric_alarm" "free_storage_space_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_connections_high" {
+  count                     = var.create_db_connections_high ? 1 : 0
   actions_enabled           = var.db_connections_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_db_connections_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -141,6 +146,7 @@ resource "aws_cloudwatch_metric_alarm" "db_connections_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_load_high" {
+  count                     = var.create_db_load_high ? 1 : 0
   actions_enabled           = var.db_load_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_db_load_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -162,6 +168,7 @@ resource "aws_cloudwatch_metric_alarm" "db_load_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_load_cpu_high" {
+  count                     = var.create_db_load_cpu_high ? 1 : 0
   actions_enabled           = var.db_load_cpu_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_db_load_cpu_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -183,6 +190,7 @@ resource "aws_cloudwatch_metric_alarm" "db_load_cpu_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "db_load_non_cpu_high" {
+  count                     = var.create_db_load_non_cpu_high ? 1 : 0
   actions_enabled           = var.db_load_non_cpu_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_db_load_non_cpu_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -204,6 +212,7 @@ resource "aws_cloudwatch_metric_alarm" "db_load_non_cpu_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "failed_sql_server_agent_jobs_count_high" {
+  count                     = var.create_failed_sql_server_agent_jobs_count_high ? 1 : 0
   actions_enabled           = var.failed_sql_server_agent_jobs_count_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_failed_sql_server_agent_jobs_count_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -225,6 +234,7 @@ resource "aws_cloudwatch_metric_alarm" "failed_sql_server_agent_jobs_count_high"
 }
 
 resource "aws_cloudwatch_metric_alarm" "temp_db_available_data_space_low" {
+  count                     = var.create_temp_db_available_data_space_low ? 1 : 0
   actions_enabled           = var.temp_db_available_data_space_low_actions_enabled
   alarm_name                = "${var.db_instance_id}_temp_db_available_data_space_low_static"
   comparison_operator       = "LessThanThreshold"
@@ -246,6 +256,7 @@ resource "aws_cloudwatch_metric_alarm" "temp_db_available_data_space_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "temp_db_available_log_space_low" {
+  count                     = var.create_temp_db_available_log_space_low ? 1 : 0
   actions_enabled           = var.temp_db_available_log_space_low_actions_enabled
   alarm_name                = "${var.db_instance_id}_temp_db_available_log_space_low_static"
   comparison_operator       = "LessThanThreshold"
@@ -267,6 +278,7 @@ resource "aws_cloudwatch_metric_alarm" "temp_db_available_log_space_low" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "temp_db_data_file_usage_high" {
+  count                     = var.create_temp_db_data_file_usage_high ? 1 : 0
   actions_enabled           = var.temp_db_data_file_usage_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_temp_db_data_file_usage_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -288,6 +300,7 @@ resource "aws_cloudwatch_metric_alarm" "temp_db_data_file_usage_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "temp_db_log_file_usage_high" {
+  count                     = var.create_temp_db_log_file_usage_high ? 1 : 0
   actions_enabled           = var.temp_db_log_file_usage_high_actions_enabled
   alarm_name                = "${var.db_instance_id}_temp_db_log_file_usage_high_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -310,7 +323,7 @@ resource "aws_cloudwatch_metric_alarm" "temp_db_log_file_usage_high" {
 
 # NetworkReceiveThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "network_receive_throughput" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_network_receive_throughput ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "NetworkReceiveThroughput anomaly detected."
@@ -348,7 +361,7 @@ resource "aws_cloudwatch_metric_alarm" "network_receive_throughput" {
 
 # NetworkTransmitThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "network_transmit_throughput" {
-  count                     = var.create_network_transmit_throughput ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_network_transmit_throughput ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "NetworkTransmitThroughput anomaly detected."
@@ -386,7 +399,7 @@ resource "aws_cloudwatch_metric_alarm" "network_transmit_throughput" {
 
 # ReadIOPS anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "read_iops" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_read_iops ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "ReadIOPS anomaly detected."
@@ -424,7 +437,7 @@ resource "aws_cloudwatch_metric_alarm" "read_iops" {
 
 # ReadLatency anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "read_latency" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_read_latency ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "ReadLatency anomaly detected."
@@ -462,7 +475,7 @@ resource "aws_cloudwatch_metric_alarm" "read_latency" {
 
 # ReadThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "read_throughput" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_read_throughput ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "ReadThroughput anomaly detected."
@@ -500,7 +513,7 @@ resource "aws_cloudwatch_metric_alarm" "read_throughput" {
 
 # SwapUsage anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "swap_usage" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_swap_usage ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "SwapUsage anomaly detected."
@@ -539,7 +552,7 @@ resource "aws_cloudwatch_metric_alarm" "swap_usage" {
 
 # WriteIOPS anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "write_iops" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_write_iops ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "WriteIOPS anomaly detected."
@@ -577,7 +590,7 @@ resource "aws_cloudwatch_metric_alarm" "write_iops" {
 
 # WriteLatency anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "write_latency" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_write_latency ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "WriteLatency anomaly detected."
@@ -615,7 +628,7 @@ resource "aws_cloudwatch_metric_alarm" "write_latency" {
 
 # WriteThroughput anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "write_throughput" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_anomaly_alarms && var.create_write_throughput ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "WriteThroughput anomaly detected."
@@ -653,7 +666,7 @@ resource "aws_cloudwatch_metric_alarm" "write_throughput" {
 
 #----------------------------------------------------------
 resource "aws_cloudwatch_metric_alarm" "recompilations_per_second_static" {
-  count                     = var.create_recompilations_per_second_static ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.create_recompilations_per_second_static ? 1 : 0
   actions_enabled           = var.recompilations_per_second_static_actions_enabled
   alarm_name                = "${var.db_instance_id}_recompilations_per_second_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -676,7 +689,7 @@ resource "aws_cloudwatch_metric_alarm" "recompilations_per_second_static" {
 
 # RecompilationsPerSecond anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "recompilations_per_second_anomaly" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.implement_anomaly_alarms && var.create_recompilations_per_second_anomaly ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "RecompilationsPerSecond anomaly detected."
@@ -714,7 +727,7 @@ resource "aws_cloudwatch_metric_alarm" "recompilations_per_second_anomaly" {
 
 #----------------------------------------------------------
 resource "aws_cloudwatch_metric_alarm" "deadlocks_per_second_diff_static" {
-  count                     = var.create_deadlocks_per_second_static ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.create_deadlocks_per_second_static ? 1 : 0
   alarm_name                = "${var.db_instance_id}_deadlocks_per_second_diff_static"
   comparison_operator       = "GreaterThanThreshold"
   evaluation_periods        = local.thresholds["DeadlocksPerSecondEvaluationPeriods"]
@@ -750,7 +763,7 @@ resource "aws_cloudwatch_metric_alarm" "deadlocks_per_second_diff_static" {
 
 # DeadlocksPerSecond anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "deadlocks_per_second_anomaly" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.implement_anomaly_alarms && var.create_deadlocks_per_second_anomaly ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "DeadlocksPerSecond anomaly detected."
@@ -788,7 +801,7 @@ resource "aws_cloudwatch_metric_alarm" "deadlocks_per_second_anomaly" {
 
 #----------------------------------------------------------
 resource "aws_cloudwatch_metric_alarm" "lock_waits_per_second_diff_static" {
-  count                     = var.create_lock_waits_per_second_static ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.create_lock_waits_per_second_static ? 1 : 0
   actions_enabled           = var.lock_waits_per_second_diff_static_actions_enabled
   alarm_name                = "${var.db_instance_id}_lock_waits_per_second_diff_static"
   comparison_operator       = "GreaterThanThreshold"
@@ -824,7 +837,7 @@ resource "aws_cloudwatch_metric_alarm" "lock_waits_per_second_diff_static" {
 
 # LockWaitsPerSecond anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "lock_waits_per_second_anomaly" {
-  count                     = var.implement_anomaly_alarms ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.implement_anomaly_alarms && var.create_lock_waits_per_second_anomaly ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "LockWaitsPerSecond anomaly detected."
@@ -861,7 +874,7 @@ resource "aws_cloudwatch_metric_alarm" "lock_waits_per_second_anomaly" {
 
 #----------------------------------------------------------
 resource "aws_cloudwatch_metric_alarm" "page_life_expectancy_static" {
-  count                     = var.create_page_life_expectancy_static ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.create_page_life_expectancy_static ? 1 : 0
   actions_enabled           = var.page_life_expectancy_static_actions_enabled
   alarm_name                = "${var.db_instance_id}_page_life_expectancy_static"
   comparison_operator       = "LessThanThreshold"
@@ -885,12 +898,12 @@ resource "aws_cloudwatch_metric_alarm" "page_life_expectancy_static" {
 
 # LockWaitsPerSecond anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "page_life_expectancy_anomaly" {
-  count                     = var.implement_anomaly_alarms && var.create_page_life_expectancy_anomaly ? 1 : 0
+  count                     = var.implement_custom_metrics_alarms && var.implement_anomaly_alarms && var.create_page_life_expectancy_anomaly ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.notification_topic.arn]
   alarm_description         = "PageLifeExpectancy anomaly detected."
   alarm_name                = "${var.db_instance_id}_page_life_expectancy_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
+  comparison_operator       = "LessThanLowerThreshold"
   evaluation_periods        = local.thresholds["PageLifeExpectancyEvaluationPeriods"]
   datapoints_to_alarm       = local.thresholds["PageLifeExpectancyDatapointsToAlarm"]
   ok_actions                = var.page_life_expectancy_anomaly_actions_enabled == true ? [data.aws_sns_topic.notification_topic.arn] : null

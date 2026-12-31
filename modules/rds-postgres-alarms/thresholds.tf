@@ -7,7 +7,7 @@ locals {
     CPUUtilizationEvaluationPeriods            = min(var.cpu_utilization_evaluation_periods, 10)
     CPUUtilizationThreshold                    = min(max(var.cpu_utilization_threshold, 1), 100)
     DatabaseConnectionsEvaluationPeriods       = min(max(var.db_connections_evaluation_periods, 1), 10)
-    DatabaseConnectionsThreshold               = max(var.db_connections_threshold, 1000)
+    DatabaseConnectionsThreshold               = max(var.db_connections_threshold, 1)
     DiskQueueDepthEvaluationPeriods            = min(max(var.disk_queue_depth_evaluation_periods, 1), 10)
     DiskQueueDepthThreshold                    = min(var.disk_queue_depth_threshold, 100)
     FreeableMemoryEvaluationPeriods            = min(max(var.freeable_memory_evaluation_periods, 1), 10)
@@ -17,7 +17,7 @@ locals {
     LocalStoragePctEvaluationPeriods           = min(max(var.local_storage_pct_evaluation_periods, 1), 10)
     LocalStoragePctThreshold                   = max(var.local_storage_pct_threshold, 85)
     MaximumUsedTransactionIDsEvaluationPeriods = min(max(var.maximum_used_transaction_ids_evaluation_periods, 1), 10)
-    MaximumUsedTransactionIDsThreshold         = min(var.maximum_used_transaction_ids_threshold, 500000000000)
+    MaximumUsedTransactionIDsThreshold         = min(var.maximum_used_transaction_ids_threshold, 2000000000) # wraparound is near 2.1 billion
     ReadIOPSEvaluationPeriods                  = min(max(var.read_iops_evaluation_periods, 1), 10)
     ReadIOPSThreshold                          = min(var.read_iops_threshold, 20000)
     ReadLatencyEvaluationPeriods               = min(max(var.read_latency_evaluation_periods, 1), 10)

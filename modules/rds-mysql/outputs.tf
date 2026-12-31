@@ -93,9 +93,11 @@ output "db_enhanced_monitoring_iam_role_arn" {
 output "master_secret" {
   description = "Master secret"
   value       = module.master_secret
+  sensitive   = true
 }
 
 output "user_secrets" {
   description = "User secrets"
   value       = module.user_secrets
+  sensitive   = true
 }

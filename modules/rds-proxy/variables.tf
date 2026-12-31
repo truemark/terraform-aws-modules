@@ -115,3 +115,9 @@ variable "db_instance_identifier" {
 variable "rds_security_group_id" {
   type = string
 }
+
+variable "create_rds_ingress_rule" {
+  description = "Whether to add a rule to rds_security_group_id that lets the proxy connect to the database. Leave this off when that group defines its rules inline, and allow the proxy there instead."
+  type        = bool
+  default     = false
+}

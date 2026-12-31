@@ -1,5 +1,5 @@
 locals {
-  port = 5432
+  port = coalesce(var.port, 5432)
 
   tags = merge(var.tags,
     {
@@ -72,18 +72,21 @@ module "db" {
   source  = "terraform-aws-modules/rds/aws"
   version = "6.7.0"
 
-  allocated_storage                     = var.allocated_storage
-  apply_immediately                     = var.apply_immediately
-  allow_major_version_upgrade           = var.allow_major_version_upgrade
-  auto_minor_version_upgrade            = var.auto_minor_version_upgrade
-  backup_retention_period               = var.backup_retention_period
-  ca_cert_identifier                    = var.ca_cert_identifier
-  copy_tags_to_snapshot                 = var.copy_tags_to_snapshot
-  create_db_instance                    = var.create_db_instance
-  create_db_parameter_group             = true
-  create_db_subnet_group                = true
-  db_instance_tags                      = local.tags
-  db_name                               = var.database_name
+  allocated_storage           = var.allocated_storage
+  apply_immediately           = var.apply_immediately
+  allow_major_version_upgrade = var.allow_major_version_upgrade
+  auto_minor_version_upgrade  = var.auto_minor_version_upgrade
+  backup_window               = var.backup_window != null ? var.backup_window : var.preferred_backup_window
+  backup_retention_period     = var.backup_retention_period
+  ca_cert_identifier          = var.ca_cert_identifier
+  copy_tags_to_snapshot       = var.copy_tags_to_snapshot
+  create_db_instance          = var.create_db_instance
+  create_db_parameter_group   = true
+  create_db_subnet_group      = var.create_db_subnet_group
+  db_instance_tags            = local.tags
+  db_name                     = var.database_name
+  # Only used for an existing group, so that upgrading does not rename the generated one.
+  db_subnet_group_name                  = var.create_db_subnet_group ? null : var.db_subnet_group_name
   db_subnet_group_tags                  = local.tags
   deletion_protection                   = var.deletion_protection
   engine                                = "postgres"
@@ -93,8 +96,10 @@ module "db" {
   instance_class                        = var.instance_type
   iops                                  = var.iops
   kms_key_id                            = var.kms_key_arn != null ? var.kms_key_arn : (var.kms_key_id != null) ? join("", data.aws_kms_key.db.*.arn) : (var.kms_key_alias != null) ? join("", data.aws_kms_alias.db.*.target_key_arn) : null
+  maintenance_window                    = var.maintenance_window != null ? var.maintenance_window : var.preferred_maintenance_window
   major_engine_version                  = var.major_engine_version
   manage_master_user_password           = var.manage_master_user_password
+  master_user_secret_kms_key_id         = var.master_user_secret_kms_key_id
   max_allocated_storage                 = var.max_allocated_storage
   monitoring_interval                   = var.monitoring_interval
   monitoring_role_arn                   = join("", aws_iam_role.rds_enhanced_monitoring.*.arn)
@@ -102,7 +107,10 @@ module "db" {
   parameters                            = var.db_parameters
   password                              = var.manage_master_user_password ? null : (var.password != null ? var.password : join("", random_password.db.*.result))
   performance_insights_enabled          = var.performance_insights_enabled
+  performance_insights_kms_key_id       = var.performance_insights_kms_key_id
   performance_insights_retention_period = 7
+  port                                  = local.port
+  storage_throughput                    = var.storage_throughput
   replicate_source_db                   = var.replicate_source_db
   skip_final_snapshot                   = var.skip_final_snapshot
   snapshot_identifier                   = var.snapshot_identifier
@@ -181,5 +189,11 @@ resource "aws_db_instance" "replica" {
   })
 
   depends_on = [module.db]
-}
 
+  lifecycle {
+    precondition {
+      condition     = !var.manage_master_user_password
+      error_message = "RDS cannot create a read replica of an instance whose master password it manages. Set manage_master_user_password to false."
+    }
+  }
+}

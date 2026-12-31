@@ -11,7 +11,8 @@ and the ability to create an optional RDS proxy.
 ## Migrating from an earlier release
 
 Earlier releases of this module ignored `kms_key_id` and `kms_key_alias`, `create_security_group = false` and
-`vpc_security_group_ids`. They now take effect. Changing the encryption key of an existing instance **replaces the
+`vpc_security_group_ids`. They now take effect, as do the port, backup and maintenance windows, storage throughput,
+subnet group and the other KMS key inputs. Changing the encryption key of an existing instance **replaces the
 instance**, so check the plan before you apply. To keep the current key, set `kms_key_arn` to the key the instance uses.
 
 ## Example Usage

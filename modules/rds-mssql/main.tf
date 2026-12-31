@@ -1,5 +1,7 @@
 locals {
-  domain_role_name = "${var.instance_name}-active-directory"
+  domain_role_name  = "${var.instance_name}-active-directory"
+  generate_password = var.create && !var.manage_master_user_password && var.generate_random_password
+  store_password    = var.create && !var.manage_master_user_password && var.store_master_password_as_secret
 }
 
 locals {
@@ -82,9 +84,9 @@ module "db" {
   monitoring_interval                 = var.monitoring_interval
   monitoring_role_name                = var.monitoring_role_name == null ? "${var.instance_name}-monitoring-role" : var.monitoring_role_name
   multi_az                            = var.multi_az
-  option_group_name                   = aws_db_option_group.mssql_rds.name
+  option_group_name                   = aws_db_option_group.mssql_rds[0].name
   parameter_group_name                = aws_db_parameter_group.db_parameter_group[count.index].name
-  password                            = var.store_master_password_as_secret && var.generate_random_password ? random_password.root_password[count.index].result : null
+  password                            = local.generate_password ? random_password.root_password[0].result : null
   performance_insights_enabled        = var.performance_insights_enabled
   performance_insights_kms_key_id     = var.performance_insights_kms_key_id
   port                                = var.port
@@ -128,15 +130,14 @@ resource "aws_db_parameter_group" "db_parameter_group" {
 # these 4 objects below define the root secret.
 
 resource "aws_secretsmanager_secret" "db" {
-  count       = var.create && var.store_master_password_as_secret ? 1 : 0
+  count       = local.store_password ? 1 : 0
   name_prefix = "database/${var.instance_name}/master-"
   description = "Master password for ${var.username} in ${var.instance_name}"
   tags        = local.tags
 }
 
 resource "aws_secretsmanager_secret_version" "db" {
-
-  count     = var.create && var.store_master_password_as_secret && var.generate_random_password ? 1 : 0
+  count     = local.store_password && local.generate_password ? 1 : 0
   secret_id = aws_secretsmanager_secret.db[count.index].id
   secret_string = jsonencode({
     "username"       = var.username
@@ -150,7 +151,7 @@ resource "aws_secretsmanager_secret_version" "db" {
 }
 
 resource "random_password" "root_password" {
-  count = var.create && var.store_master_password_as_secret && var.generate_random_password ? 1 : 0
+  count = local.generate_password ? 1 : 0
 
   length  = var.random_password_length
   special = false
@@ -158,7 +159,7 @@ resource "random_password" "root_password" {
 }
 
 data "aws_secretsmanager_secret_version" "db" {
-  count = var.create && var.store_master_password_as_secret ? 1 : 0
+  count = local.store_password ? 1 : 0
 
   # There will only ever be one password here. Hard coding the index.
   secret_id  = aws_secretsmanager_secret.db[count.index].id
@@ -200,6 +201,7 @@ resource "aws_security_group" "db_security_group" {
 
 # Define the option group explicitly.
 resource "aws_db_option_group" "mssql_rds" {
+  count = var.create ? 1 : 0
 
   dynamic "option" {
     for_each = { for u in var.db_options : u["option_name"] => u }
@@ -210,7 +212,7 @@ resource "aws_db_option_group" "mssql_rds" {
       db_security_group_memberships  = option.value["db_security_group_memberships"]
       vpc_security_group_memberships = option.value["vpc_security_group_memberships"]
       dynamic "option_settings" {
-        for_each = option.value["option_settings"]
+        for_each = option.value["option_settings"] == null ? [] : option.value["option_settings"]
 
         content {
           name  = option_settings.value["name"]

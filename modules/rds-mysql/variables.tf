@@ -78,7 +78,7 @@ variable "create_db_parameter_group" {
 variable "create_db_subnet_group" {
   description = "Whether to create a database subnet group"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_secrets" {
@@ -380,9 +380,9 @@ variable "storage_throughput" {
 }
 
 variable "storage_type" {
-  description = "One of 'standard', 'gp2' or 'io1'."
+  description = "The storage type, such as gp3 or io1. Defaults to io1 when iops is set and gp3 otherwise."
   type        = string
-  default     = "io1"
+  default     = null
 }
 
 variable "subnet_ids" {

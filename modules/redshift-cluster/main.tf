@@ -27,7 +27,7 @@ resource "null_resource" "subnet_validation" {
 
 # ----------- Security Group -----------
 resource "aws_security_group" "redshift_sg" {
-  name        = "${var.cluster_identifier}-redshift"
+  name_prefix = "${var.cluster_identifier}-redshift-"
   description = "Allow Redshift access"
   vpc_id      = var.vpc_id
 

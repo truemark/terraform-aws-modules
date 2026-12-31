@@ -618,7 +618,7 @@ variable "maximum_used_transaction_ids_evaluation_periods" {
 variable "maximum_used_transaction_ids_threshold" {
   description = "The number of unvacuumed transactions. Check autovacuum activity immediately."
   type        = number
-  default     = 500000000000
+  default     = 500000000
 }
 
 variable "network_receive_throughput_evaluation_periods" {

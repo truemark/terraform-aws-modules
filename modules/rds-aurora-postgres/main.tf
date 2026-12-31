@@ -25,23 +25,6 @@ locals {
       "automation:component-vendor" = "TrueMark",
       "backup:policy"               = var.backup_policy,
   })
-
-  security_group_rules = {
-    ingress = {
-      type        = "ingress"
-      from_port   = 5432
-      to_port     = 5432
-      protocol    = "tcp"
-      cidr_blocks = var.ingress_cidrs
-    }
-    egress = {
-      type        = "egress"
-      from_port   = 0
-      to_port     = 0
-      protocol    = "-1"
-      cidr_blocks = var.egress_cidrs
-    }
-  }
 }
 
 resource "aws_db_parameter_group" "db" {
@@ -94,28 +77,32 @@ module "db" {
   create_db_subnet_group                        = var.create_db_subnet_group
   create_security_group                         = var.create_security_group
   database_name                                 = var.database_name
-  deletion_protection                           = var.deletion_protection
-  enabled_cloudwatch_logs_exports               = ["postgresql"]
-  engine                                        = "aurora-postgresql"
-  engine_mode                                   = "provisioned"
-  engine_version                                = var.engine_version
-  instances                                     = local.instances
-  kms_key_id                                    = var.kms_key_id
-  manage_master_user_password                   = var.manage_master_user_password
-  master_password_wo                            = var.manage_master_user_password ? null : local.master_password
-  master_password_wo_version                    = var.manage_master_user_password ? null : var.master_password_version
-  master_username                               = var.master_username
-  name                                          = var.name
-  preferred_backup_window                       = var.preferred_backup_window
-  preferred_maintenance_window                  = var.preferred_maintenance_window
-  security_group_tags                           = var.security_group_tags
-  security_group_description                    = var.security_group_description
-  skip_final_snapshot                           = var.skip_final_snapshot
-  snapshot_identifier                           = var.snapshot_identifier
-  storage_encrypted                             = true
-  subnets                                       = var.subnets
-  tags                                          = local.tags
-  vpc_id                                        = var.vpc_id
+  # Only used for an existing group, so that upgrading does not rename the generated one.
+  db_subnet_group_name            = var.create_db_subnet_group ? null : trimspace(var.db_subnet_group_name)
+  deletion_protection             = var.deletion_protection
+  enabled_cloudwatch_logs_exports = ["postgresql"]
+  engine                          = "aurora-postgresql"
+  engine_mode                     = "provisioned"
+  engine_version                  = var.engine_version
+  instances                       = local.instances
+  kms_key_id                      = var.kms_key_id
+  manage_master_user_password     = var.manage_master_user_password
+  master_password_wo              = var.manage_master_user_password ? null : local.master_password
+  master_password_wo_version      = var.manage_master_user_password ? null : var.master_password_version
+  master_user_secret_kms_key_id   = var.master_user_secret_kms_key_id
+  master_username                 = var.master_username
+  name                            = var.name
+  preferred_backup_window         = var.preferred_backup_window
+  preferred_maintenance_window    = var.preferred_maintenance_window
+  security_group_tags             = var.security_group_tags
+  security_group_description      = var.security_group_description
+  skip_final_snapshot             = var.skip_final_snapshot
+  snapshot_identifier             = var.snapshot_identifier
+  storage_encrypted               = true
+  subnets                         = var.subnets
+  tags                            = local.tags
+  vpc_id                          = var.vpc_id
+  vpc_security_group_ids          = var.vpc_security_group_ids
 }
 
 resource "aws_security_group_rule" "ingress" {
@@ -136,6 +123,20 @@ resource "aws_security_group_rule" "egress" {
   protocol          = "-1"
   cidr_blocks       = var.egress_cidrs
   security_group_id = module.db.security_group_id
+}
+
+resource "aws_security_group_rule" "custom" {
+  for_each                 = { for k, rule in var.security_group_rules : k => rule if var.create && var.create_security_group }
+  type                     = try(each.value.type, "ingress")
+  from_port                = try(each.value.from_port, 5432)
+  to_port                  = try(each.value.to_port, 5432)
+  protocol                 = try(each.value.protocol, "tcp")
+  description              = try(each.value.description, null)
+  cidr_blocks              = try(each.value.cidr_blocks, null)
+  ipv6_cidr_blocks         = try(each.value.ipv6_cidr_blocks, null)
+  prefix_list_ids          = try(each.value.prefix_list_ids, null)
+  source_security_group_id = try(each.value.source_security_group_id, null)
+  security_group_id        = module.db.security_group_id
 }
 
 resource "aws_ram_resource_share" "db" {
@@ -191,5 +192,7 @@ module "proxy" {
   engine_family         = "POSTGRESQL"
   iam_auth              = var.proxy_iam_auth
   db_cluster_identifier = module.db.cluster_id
-  rds_security_group_id = module.db.security_group_id
+  rds_security_group_id = var.create_security_group ? module.db.security_group_id : try(var.vpc_security_group_ids[0], null)
+
+  create_rds_ingress_rule = var.create_security_group
 }

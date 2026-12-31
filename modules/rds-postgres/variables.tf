@@ -65,7 +65,7 @@ variable "create_db_parameter_group" {
 variable "create_db_subnet_group" {
   description = "Whether to create a database subnet group"
   type        = bool
-  default     = false
+  default     = true
 }
 variable "create_secrets" {
   description = "Toggle on or off storing passwords in AWS Secrets Manager."

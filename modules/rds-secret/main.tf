@@ -53,6 +53,7 @@ resource "aws_secretsmanager_secret_version" "cluster_secret" {
     password = var.password != null ? var.password : join("", random_password.secret.*.result)
     engine   = data.aws_rds_cluster.cluster[count.index].engine
   })
+  # Passwords may be rotated outside Terraform, so do not overwrite the secret.
   lifecycle {
     ignore_changes = [secret_string]
   }
@@ -69,6 +70,7 @@ resource "aws_secretsmanager_secret_version" "instance_secret" {
     password = var.password != null ? var.password : join("", random_password.secret.*.result)
     engine   = data.aws_db_instance.instance[count.index].engine
   })
+  # Passwords may be rotated outside Terraform, so do not overwrite the secret.
   lifecycle {
     ignore_changes = [secret_string]
   }

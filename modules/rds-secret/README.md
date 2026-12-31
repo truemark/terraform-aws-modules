@@ -6,3 +6,7 @@ internally by the [terraform-aws-rds-* database modules](https://registry.terraf
 This module replaces the following modules which are not deprecated
  * https://registry.terraform.io/modules/truemark/rds-cluster-secret/aws/latest
  * https://registry.terraform.io/modules/truemark/database-secret/aws/latest
+
+The secret is written once. Later changes to `password`, `username` or the database endpoint do not update it, so that
+passwords rotated outside Terraform are kept. The `password` output returns what the secret currently holds. To write a
+new value, replace the secret version with `terraform apply -replace`.

@@ -66,18 +66,20 @@ module "db" {
   source  = "terraform-aws-modules/rds-aurora/aws"
   version = "9.3.1"
 
-  apply_immediately                     = var.apply_immediately
-  auto_minor_version_upgrade            = var.auto_minor_version_upgrade
-  backup_retention_period               = var.backup_retention_period
-  ca_cert_identifier                    = var.ca_cert_identifier
-  cluster_tags                          = var.cluster_tags
-  copy_tags_to_snapshot                 = var.copy_tags_to_snapshot
-  create                                = var.create
-  create_db_subnet_group                = var.create_db_subnet_group
-  create_security_group                 = var.create_security_group
-  database_name                         = var.database_name
-  db_cluster_parameter_group_name       = var.rds_cluster_parameter_group_name == null ? one(aws_rds_cluster_parameter_group.db[*].name) : var.rds_cluster_parameter_group_name
-  db_parameter_group_name               = var.db_parameter_group_name == null ? one(aws_db_parameter_group.db[*].name) : var.db_parameter_group_name
+  apply_immediately               = var.apply_immediately
+  auto_minor_version_upgrade      = var.auto_minor_version_upgrade
+  backup_retention_period         = var.backup_retention_period
+  ca_cert_identifier              = var.ca_cert_identifier
+  cluster_tags                    = var.cluster_tags
+  copy_tags_to_snapshot           = var.copy_tags_to_snapshot
+  create                          = var.create
+  create_db_subnet_group          = var.create_db_subnet_group
+  create_security_group           = var.create_security_group
+  database_name                   = var.database_name
+  db_cluster_parameter_group_name = var.rds_cluster_parameter_group_name == null ? one(aws_rds_cluster_parameter_group.db[*].name) : var.rds_cluster_parameter_group_name
+  db_parameter_group_name         = var.db_parameter_group_name == null ? one(aws_db_parameter_group.db[*].name) : var.db_parameter_group_name
+  # Only used for an existing group, so that upgrading does not rename the generated one.
+  db_subnet_group_name                  = var.create_db_subnet_group ? null : var.db_subnet_group_name
   deletion_protection                   = var.deletion_protection
   enabled_cloudwatch_logs_exports       = ["audit", "error", "general", "slowquery"]
   engine                                = "aurora-mysql"
@@ -88,6 +90,7 @@ module "db" {
   kms_key_id                            = var.kms_key_id
   manage_master_user_password           = var.manage_master_user_password
   master_password                       = var.manage_master_user_password ? null : (var.master_password != null ? var.master_password : random_password.root_password.result)
+  master_user_secret_kms_key_id         = var.master_user_secret_kms_key_id
   master_username                       = var.master_username
   monitoring_interval                   = 60
   name                                  = var.name
@@ -95,7 +98,7 @@ module "db" {
   performance_insights_retention_period = var.performance_insights_retention_period
   preferred_backup_window               = var.preferred_backup_window
   preferred_maintenance_window          = var.preferred_maintenance_window
-  security_group_rules                  = local.security_group_rules
+  security_group_rules                  = merge({ for i, rule in local.security_group_rules : tostring(i) => rule }, { for k, rule in var.security_group_rules : "custom-${k}" => rule })
   security_group_tags                   = var.security_group_tags
   skip_final_snapshot                   = var.skip_final_snapshot
   snapshot_identifier                   = var.snapshot_identifier
@@ -103,6 +106,7 @@ module "db" {
   subnets                               = var.subnets
   tags                                  = local.tags
   vpc_id                                = var.vpc_id
+  vpc_security_group_ids                = var.vpc_security_group_ids
 }
 
 resource "aws_ram_resource_share" "db" {
@@ -154,5 +158,7 @@ module "proxy" {
   engine_family         = "MYSQL"
   iam_auth              = var.proxy_iam_auth
   db_cluster_identifier = module.db.cluster_id
-  rds_security_group_id = module.db.security_group_id
+  rds_security_group_id = var.create_security_group ? module.db.security_group_id : try(var.vpc_security_group_ids[0], null)
+
+  create_rds_ingress_rule = var.create_security_group
 }

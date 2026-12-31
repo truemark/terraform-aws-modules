@@ -103,6 +103,18 @@ resource "aws_security_group_rule" "sgs_egress" {
   source_security_group_id = var.rds_security_group_id
 }
 
+resource "aws_security_group_rule" "rds_ingress" {
+  count       = var.create_proxy && var.create_security_group && var.create_rds_ingress_rule ? 1 : 0
+  description = "From RDS Proxy ${var.name}"
+  type        = "ingress"
+  from_port   = var.engine_family == "POSTGRESQL" ? 5432 : 3306
+  to_port     = var.engine_family == "POSTGRESQL" ? 5432 : 3306
+  protocol    = "tcp"
+
+  security_group_id        = var.rds_security_group_id
+  source_security_group_id = aws_security_group.proxy[0].id
+}
+
 resource "aws_db_proxy" "proxy" {
   count                  = var.create_proxy ? 1 : 0
   name                   = var.name
