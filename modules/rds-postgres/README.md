@@ -9,7 +9,8 @@ This terraform module creates a provisioned RDS instance with PostgreSQL compati
 ## Migrating from an earlier release
 
 Earlier releases of this module ignored `create_security_group = false`, `vpc_security_group_ids`, the port, the backup
-and maintenance windows, and the existing subnet group. They now take effect, so check the plan before you apply.
+and maintenance windows, the existing subnet group, the parameter group, availability zone, public access on the
+primary, and several tag inputs. They now take effect, so check the plan before you apply.
 
 Read replicas need `manage_master_user_password = false`, because RDS cannot replicate an instance whose master password
 it manages.

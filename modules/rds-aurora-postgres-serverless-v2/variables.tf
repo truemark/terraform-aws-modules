@@ -5,9 +5,14 @@ variable "backup_policy" {
 }
 
 variable "cluster_engine_mode" {
-  description = "The engine mode config for the cluster: either provisioned or serverless."
+  description = "The engine mode of the cluster. Serverless v2 uses provisioned; choose serverless instances with the db.serverless instance class."
   type        = string
   default     = "provisioned"
+
+  validation {
+    condition     = var.cluster_engine_mode == "provisioned"
+    error_message = "cluster_engine_mode must be provisioned. AWS has retired the serverless engine mode (Aurora Serverless v1)."
+  }
 }
 
 variable "cluster_identifier" {
@@ -173,7 +178,7 @@ variable "vpc_id" {
 }
 
 variable "writer_instance_class" {
-  description = "Instance class of a provisioned cluster writer. This parameter is required if cluster_engine_mode is set to provisioned."
+  description = "Instance class of the cluster writer, such as db.serverless."
   type        = string
   default     = "db.t3.medium"
 }

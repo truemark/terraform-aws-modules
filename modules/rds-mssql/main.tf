@@ -99,7 +99,7 @@ module "db" {
   tags                                = local.tags
   timezone                            = var.timezone
   username                            = var.username
-  vpc_security_group_ids              = [aws_security_group.db_security_group[count.index].id]
+  vpc_security_group_ids              = concat(aws_security_group.db_security_group[*].id, var.vpc_security_group_ids)
   timeouts = {
     create = "${var.db_instance_create_timeout}m"
     update = "${var.db_instance_update_timeout}m"
@@ -169,25 +169,28 @@ data "aws_secretsmanager_secret_version" "db" {
 #-----------------------------------------------------------------------------
 
 resource "aws_security_group" "db_security_group" {
-  count  = var.create ? 1 : 0
-  name   = var.instance_name
-  vpc_id = var.vpc_id
-  tags   = local.tags
+  count       = var.create && var.create_security_group ? 1 : 0
+  name        = var.instance_name
+  vpc_id      = var.vpc_id
+  tags        = merge(local.tags, var.security_group_tags)
+  description = var.security_group_description
 
   ingress {
-    from_port   = var.port
-    to_port     = var.port
-    protocol    = "tcp"
-    cidr_blocks = var.ingress_cidrs
+    from_port       = var.port
+    to_port         = var.port
+    protocol        = "tcp"
+    cidr_blocks     = concat(var.ingress_cidrs, var.allowed_cidr_blocks)
+    security_groups = var.allowed_security_groups
   }
 
   dynamic "ingress" {
     for_each = var.security_group_ports
     content {
-      from_port   = ingress.value
-      to_port     = ingress.value
-      protocol    = "tcp"
-      cidr_blocks = var.ingress_cidrs
+      from_port       = ingress.value
+      to_port         = ingress.value
+      protocol        = "tcp"
+      cidr_blocks     = concat(var.ingress_cidrs, var.allowed_cidr_blocks)
+      security_groups = var.allowed_security_groups
     }
   }
 

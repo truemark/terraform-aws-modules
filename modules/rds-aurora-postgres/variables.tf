@@ -130,6 +130,7 @@ variable "manage_master_user_password" {
 variable "master_password" {
   description = "Password for the master user. If null, a random one is generated."
   default     = null
+  sensitive   = true
 }
 variable "master_user_secret_kms_key_id" {
   description = "The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key"

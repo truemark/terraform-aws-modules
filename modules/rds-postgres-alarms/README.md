@@ -60,7 +60,6 @@ Threshold alarms are included. Anomaly alarm creation can be disabled by setting
 - replica_db_load_cpu_anomaly_alarm
 - replica_db_load_high_anomaly_alarm
 - replica_db_load_non_cpu_anomaly_alarm
-- replica_db_non_load_cpu_anomaly_alarm
 - replica_disk_queue_depth_anomaly_alarm
 - replica_disk_queue_depth_high_alarm
 - replica_free_storage_space_anomaly_alarm

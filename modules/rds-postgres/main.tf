@@ -28,7 +28,7 @@ resource "aws_security_group" "db" {
   count  = var.create_db_instance && var.create_security_group ? 1 : 0
   name   = var.instance_name
   vpc_id = var.vpc_id
-  tags   = local.tags
+  tags   = merge(local.tags, var.security_group_tags)
 
   ingress {
     from_port   = local.port
@@ -72,22 +72,30 @@ module "db" {
   source  = "terraform-aws-modules/rds/aws"
   version = "6.7.0"
 
-  allocated_storage           = var.allocated_storage
-  apply_immediately           = var.apply_immediately
-  allow_major_version_upgrade = var.allow_major_version_upgrade
-  auto_minor_version_upgrade  = var.auto_minor_version_upgrade
-  backup_window               = var.backup_window != null ? var.backup_window : var.preferred_backup_window
-  backup_retention_period     = var.backup_retention_period
-  ca_cert_identifier          = var.ca_cert_identifier
-  copy_tags_to_snapshot       = var.copy_tags_to_snapshot
-  create_db_instance          = var.create_db_instance
-  create_db_parameter_group   = true
-  create_db_subnet_group      = var.create_db_subnet_group
-  db_instance_tags            = local.tags
-  db_name                     = var.database_name
+  allocated_storage               = var.allocated_storage
+  apply_immediately               = var.apply_immediately
+  allow_major_version_upgrade     = var.allow_major_version_upgrade
+  auto_minor_version_upgrade      = var.auto_minor_version_upgrade
+  availability_zone               = var.availability_zone
+  publicly_accessible             = var.publicly_accessible
+  parameter_group_name            = var.parameter_group_name
+  parameter_group_description     = var.parameter_group_description
+  parameter_group_use_name_prefix = var.parameter_group_use_name_prefix
+  db_parameter_group_tags         = var.db_parameter_group_tags
+  db_subnet_group_description     = var.db_subnet_group_description
+  db_subnet_group_use_name_prefix = var.db_subnet_group_use_name_prefix
+  backup_window                   = var.backup_window != null ? var.backup_window : var.preferred_backup_window
+  backup_retention_period         = var.backup_retention_period
+  ca_cert_identifier              = var.ca_cert_identifier
+  copy_tags_to_snapshot           = var.copy_tags_to_snapshot
+  create_db_instance              = var.create_db_instance
+  create_db_parameter_group       = var.create_db_parameter_group
+  create_db_subnet_group          = var.create_db_subnet_group
+  db_instance_tags                = merge(local.tags, var.db_instance_tags)
+  db_name                         = var.database_name
   # Only used for an existing group, so that upgrading does not rename the generated one.
   db_subnet_group_name                  = var.create_db_subnet_group ? null : var.db_subnet_group_name
-  db_subnet_group_tags                  = local.tags
+  db_subnet_group_tags                  = merge(local.tags, var.db_subnet_group_tags)
   deletion_protection                   = var.deletion_protection
   engine                                = "postgres"
   engine_version                        = var.engine_version
@@ -108,7 +116,7 @@ module "db" {
   password                              = var.manage_master_user_password ? null : (var.password != null ? var.password : join("", random_password.db.*.result))
   performance_insights_enabled          = var.performance_insights_enabled
   performance_insights_kms_key_id       = var.performance_insights_kms_key_id
-  performance_insights_retention_period = 7
+  performance_insights_retention_period = coalesce(var.performance_insights_retention_period, 7)
   port                                  = local.port
   storage_throughput                    = var.storage_throughput
   replicate_source_db                   = var.replicate_source_db
@@ -173,12 +181,12 @@ resource "aws_db_instance" "replica" {
   monitoring_interval                   = var.monitoring_interval
   monitoring_role_arn                   = join("", aws_iam_role.rds_enhanced_monitoring.*.arn)
   multi_az                              = var.multi_az
-  parameter_group_name                  = local.has_replica_params ? aws_db_parameter_group.replica[0].name : module.db.db_parameter_group_id
+  parameter_group_name                  = local.has_replica_params ? aws_db_parameter_group.replica[0].name : (var.create_db_parameter_group ? module.db.db_parameter_group_id : var.parameter_group_name)
   performance_insights_enabled          = var.performance_insights_enabled
   performance_insights_retention_period = var.performance_insights_retention_period
   performance_insights_kms_key_id       = var.performance_insights_kms_key_id
   publicly_accessible                   = var.publicly_accessible
-  skip_final_snapshot                   = var.skip_final_snapshot
+  skip_final_snapshot                   = true # RDS cannot take a final snapshot of a read replica
   storage_encrypted                     = true
   storage_throughput                    = var.storage_throughput
   storage_type                          = var.storage_type

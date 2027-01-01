@@ -81,7 +81,7 @@ output "db_options" {
 
 output "db_security_group_id" {
   description = "The ID of the security group associated with the RDS instance"
-  value       = aws_security_group.db_security_group.id
+  value       = one(aws_security_group.db_security_group[*].id)
 }
 
 output "read_replica_db_instance_address" {

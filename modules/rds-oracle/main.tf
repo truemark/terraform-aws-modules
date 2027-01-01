@@ -69,6 +69,7 @@ module "db" {
   auto_minor_version_upgrade      = var.auto_minor_version_upgrade
   apply_immediately               = var.apply_immediately
   backup_retention_period         = var.backup_retention_period
+  backup_window                   = var.preferred_backup_window
   ca_cert_identifier              = var.ca_cert_identifier
   copy_tags_to_snapshot           = var.copy_tags_to_snapshot
   create_db_option_group          = var.create_db_option_group
@@ -94,7 +95,7 @@ module "db" {
   monitoring_interval             = var.monitoring_interval
   monitoring_role_arn             = aws_iam_role.rds_enhanced_monitoring.arn
   multi_az                        = var.multi_az
-  option_group_name               = local.name
+  option_group_name               = var.create_db_option_group ? local.name : var.option_group_name
   options                         = var.db_options
   option_group_description        = var.option_group_description
   #parameters                            = var.db_parameters
@@ -108,7 +109,7 @@ module "db" {
   subnet_ids                            = var.subnet_ids
   tags                                  = local.tags
   username                              = var.master_username
-  vpc_security_group_ids                = [aws_security_group.db_security_group.id]
+  vpc_security_group_ids                = concat(aws_security_group.db_security_group[*].id, var.vpc_security_group_ids)
 
   timeouts = {
     create = "${var.db_instance_create_timeout}m"
@@ -136,7 +137,7 @@ resource "aws_db_instance" "read_replica" {
   replica_mode        = var.replica_mode
 
   instance_class         = coalesce(var.replica_instance_type, var.instance_type)
-  vpc_security_group_ids = [aws_security_group.db_security_group.id]
+  vpc_security_group_ids = concat(aws_security_group.db_security_group[*].id, var.vpc_security_group_ids)
 
   storage_type      = var.storage_type
   storage_encrypted = true
@@ -177,7 +178,7 @@ resource "aws_db_parameter_group" "db_parameter_group" {
   name_prefix = local.name
   description = "Terraform managed parameter group for ${local.name}"
   family      = var.family
-  tags        = local.tags
+  tags        = merge(local.tags, var.db_parameter_group_tags)
   dynamic "parameter" {
     for_each = var.db_parameters
     content {
@@ -237,9 +238,10 @@ data "aws_secretsmanager_secret_version" "db" {
 #-----------------------------------------------------------------------------
 
 resource "aws_security_group" "db_security_group" {
+  count  = var.create_security_group ? 1 : 0
   name   = local.name
   vpc_id = var.vpc_id
-  tags   = local.tags
+  tags   = merge(local.tags, var.security_group_tags)
 
   dynamic "ingress" {
     for_each = concat(var.ingress_rules, local.default_ingress_rules)

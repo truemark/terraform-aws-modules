@@ -142,6 +142,7 @@ variable "manage_master_user_password" {
 variable "master_password" {
   description = "Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Required unless `manage_master_user_password` is set to `true` or unless `snapshot_identifier` or `replication_source_identifier` is provided or unless a `global_cluster_identifier` is provided when the cluster is the secondary cluster of a global database."
   default     = null
+  sensitive   = true
 }
 
 variable "master_password_secret_name_prefix" {

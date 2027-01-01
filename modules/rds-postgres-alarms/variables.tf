@@ -322,12 +322,6 @@ variable "create_replica_db_load_non_cpu_anomaly_alarm" {
   default     = true
 }
 
-variable "create_replica_db_non_load_cpu_anomaly_alarm" {
-  description = "Toggle to create replica_db_non_load_cpu_anomaly alarm."
-  type        = bool
-  default     = true
-}
-
 variable "create_replica_disk_queue_depth_anomaly_alarm" {
   description = "Toggle to create replica_disk_queue_depth_anomaly alarm."
   type        = bool

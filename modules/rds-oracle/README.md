@@ -166,3 +166,4 @@ The following parameters are supported:
 - tags
 - tls_cipher_suite
 - vpc_id
+- vpc_security_group_ids

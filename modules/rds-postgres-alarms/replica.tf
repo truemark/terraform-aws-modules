@@ -301,7 +301,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_maximum_used_transaction_ids_hig
 # WriteIOPS is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_write_iops" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_iops_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "WriteIOPS anomaly on replica detected. Examine replication lag."
   alarm_name                = "${var.replica_db_instance_id}_write_iops_anomaly"
@@ -339,7 +339,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_iops" {
 # WriteThroughput is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_write_throughput" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Write throughput anomaly on replica detected. Examine replication lag."
   alarm_name                = "${var.replica_db_instance_id}_write_throughput_anomaly"
@@ -377,7 +377,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_throughput" {
 # WriteLatency is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_write_latency" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_latency_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Write throughput anomaly on replica detected. Examine replication lag."
   alarm_name                = "${var.replica_db_instance_id}_write_latency_anomaly"
@@ -415,7 +415,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_write_latency" {
 # ReadIOPS is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_read_iops" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_iops_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "ReadIOPS anomaly on replica detected. Examine replication lag."
   alarm_name                = "${var.replica_db_instance_id}_read_iops_anomaly"
@@ -453,7 +453,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_iops" {
 # ReadThroughput is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_read_throughput" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Read throughput anomaly on replica detected. Examine replication lag."
   alarm_name                = "${var.replica_db_instance_id}_read_throughput"
@@ -491,7 +491,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_read_throughput" {
 # ReadLatency is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "replica_read_latency" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_latency_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Read latency anomaly on replica detected. Examine replication lag."
   alarm_name                = "${var.replica_db_instance_id}_read_latency_anomaly"
@@ -717,272 +717,6 @@ resource "aws_cloudwatch_metric_alarm" "replica_cpu_utilization_anomaly" {
 }
 
 # DatabaseConnections anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_db_connections_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_connections_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "DatabaseConnections anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_db_connections_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["DatabaseConnectionsEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "DatabaseConnections (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "DatabaseConnections"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# DBLoad anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_db_load_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_load_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "DBLoad anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_db_load_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["DBLoadEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "DBLoad (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "DBLoad"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# DBLoadCPU anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_db_load_cpu_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_load_cpu_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "DBLoadCPU anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_db_load_cpu_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["DBLoadCPUEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "DBLoadCPU (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "DBLoadCPU"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# DBLoadNonCPU anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_db_non_load_cpu_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_db_non_load_cpu_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "DBLoadNonCPU anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_db_non_load_cpu_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["DBLoadNonCPUEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "DBLoadNonCPU (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "DBLoadNonCPU"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# DiskQueueDepth anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_disk_queue_depth_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_disk_queue_depth_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "DiskQueueDepth anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_disk_queue_depth_cpu_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["DiskQueueDepthEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "DiskQueueDepth (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "DiskQueueDepth"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# FreeableMemory anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_freeable_memory_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_freeable_memory_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "FreeableMemory anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_freeable_memory_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["FreeableMemoryEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "FreeableMemory (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "FreeableMemory"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# FreeStorageSpace anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_free_storage_space_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_free_storage_space_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "FreeStorageSpace anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_free_storage_space_anomaly"
-  comparison_operator       = "LessThanLowerThreshold"
-  evaluation_periods        = local.thresholds["FreeStorageSpaceEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "FreeStorageSpace (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "FreeStorageSpace"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# MaximumUsedTransactionIDs anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_maximum_used_transaction_ids" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_maximum_used_transaction_ids_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
@@ -1021,272 +755,6 @@ resource "aws_cloudwatch_metric_alarm" "replica_maximum_used_transaction_ids" {
 }
 
 # NetworkReceiveThroughput anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_network_receive_throughput_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_network_receive_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "NetworkReceiveThroughput anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_network_receive_throughput_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["NetworkReceiveThroughputEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "NetworkReceiveThroughput (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "NetworkReceiveThroughput"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# NetworkTransmitThroughput anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_network_transmit_throughput_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_network_transmit_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "NetworkTransmitThroughput anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_network_transmit_throughput_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["NetworkTransmitThroughputEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "NetworkTransmitThroughput (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "NetworkTransmitThroughput"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# ReadIOPS anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_read_iops_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_iops_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "ReadIOPS anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_read_iops_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["ReadIOPSEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "ReadIOPS (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "ReadIOPS"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# ReadLatency anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_read_latency_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_latency_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "ReadLatency anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_read_latency_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["ReadLatencyEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "ReadLatency (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "ReadLatency"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# ReadThroughput anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_read_throughput_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_read_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "ReadThroughput anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_read_throughput_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["ReadThroughputEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "ReadThroughput (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "ReadThroughput"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# SwapUsage anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_swap_usage_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_swap_usage_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "SwapUsage anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_swap_usage_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["SwapUsageEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "SwapUsage (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "SwapUsage"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# TransactionLogsGeneration anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_generation_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_transaction_logs_generation_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "TransactionLogsGeneration anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_transaction_logs_generation_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["TransactionLogsGenerationEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "TransactionLogsGeneration (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "TransactionLogsGeneration"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# TransactionLogsDiskUsage anomaly alarm
 resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_disk_usage_anomaly" {
   count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_transaction_logs_disk_usage_anomaly_alarm ? 1 : 0
   actions_enabled           = var.anomaly_actions_enabled
@@ -1325,119 +793,6 @@ resource "aws_cloudwatch_metric_alarm" "replica_transaction_logs_disk_usage_anom
 }
 
 # WriteIOPS anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_write_iops_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_iops_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "WriteIOPS anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_write_iops_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["WriteIOPSEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "WriteIOPS (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "WriteIOPS"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# WriteLatency anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_write_latency_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_latency_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "WriteLatency anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_write_latency_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["WriteLatencyEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "WriteLatency (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "WriteLatency"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
-# WriteThroughput anomaly alarm
-resource "aws_cloudwatch_metric_alarm" "replica_write_throughput_anomaly" {
-  count                     = local.create_replica && var.create_anomaly_alarms && var.create_replica_write_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = var.anomaly_actions_enabled
-  alarm_actions             = [data.aws_sns_topic.topic.arn]
-  alarm_description         = "WriteThroughput anomaly detected."
-  alarm_name                = "${var.db_instance_id}_replica_write_throughput_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
-  evaluation_periods        = local.thresholds["WriteThroughputEvaluationPeriods"]
-  insufficient_data_actions = [data.aws_sns_topic.topic.arn]
-  ok_actions                = [data.aws_sns_topic.topic.arn]
-  tags                      = var.tags
-  threshold_metric_id       = "e1"
-  treat_missing_data        = "breaching"
-
-  metric_query {
-    id          = "e1"
-    expression  = "ANOMALY_DETECTION_BAND(m1)"
-    label       = "WriteThroughput (Expected)"
-    return_data = "true"
-  }
-
-  metric_query {
-    id          = "m1"
-    return_data = "true"
-    metric {
-      metric_name = "WriteThroughput"
-      namespace   = local.cloudwatch_namespace
-      period      = "60"
-      stat        = "Maximum"
-
-      dimensions = {
-        DBInstanceIdentifier = var.replica_db_instance_id
-      }
-    }
-  }
-}
-
 resource "aws_cloudwatch_metric_alarm" "replica_checkpoint_lag_high" {
   count                     = local.create_replica && var.create_replica_checkpoint_lag_high_alarm ? 1 : 0
   alarm_name                = "${var.db_instance_id}_replica_checkpoint_lag_high_static"
@@ -1542,7 +897,7 @@ resource "aws_cloudwatch_metric_alarm" "replica_freeable_memory" {
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "FreeableMemory anomaly on replica detected. Examine replication lag."
   alarm_name                = "${var.replica_db_instance_id}_freeable_memory_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
+  comparison_operator       = "LessThanLowerThreshold"
   evaluation_periods        = local.thresholds["FreeableMemoryEvaluationPeriods"]
   insufficient_data_actions = [data.aws_sns_topic.topic.arn]
   ok_actions                = [data.aws_sns_topic.topic.arn]

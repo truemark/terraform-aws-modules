@@ -97,3 +97,4 @@ The following parameters are supported:
 - timezone
 - username
 - vpc_id
+- vpc_security_group_ids

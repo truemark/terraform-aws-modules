@@ -29,7 +29,7 @@ resource "aws_security_group" "db" {
   count  = var.create_db_instance && var.create_security_group ? 1 : 0
   name   = var.instance_name
   vpc_id = var.vpc_id
-  tags   = local.tags
+  tags   = merge(local.tags, var.security_group_tags)
 
   ingress {
     from_port   = local.port
@@ -79,22 +79,35 @@ module "db" {
   source  = "terraform-aws-modules/rds/aws"
   version = "6.6.0"
 
-  allocated_storage           = var.allocated_storage
-  apply_immediately           = var.apply_immediately
-  allow_major_version_upgrade = var.allow_major_version_upgrade
-  auto_minor_version_upgrade  = var.auto_minor_version_upgrade
-  backup_window               = var.backup_window != null ? var.backup_window : var.preferred_backup_window
-  backup_retention_period     = var.backup_retention_period
-  ca_cert_identifier          = var.ca_cert_identifier
-  copy_tags_to_snapshot       = var.copy_tags_to_snapshot
-  create_db_instance          = var.create_db_instance
-  create_db_parameter_group   = true
-  create_db_subnet_group      = var.create_db_subnet_group
-  db_instance_tags            = local.tags
-  db_name                     = var.database_name
+  allocated_storage               = var.allocated_storage
+  apply_immediately               = var.apply_immediately
+  allow_major_version_upgrade     = var.allow_major_version_upgrade
+  auto_minor_version_upgrade      = var.auto_minor_version_upgrade
+  availability_zone               = var.availability_zone
+  publicly_accessible             = var.publicly_accessible
+  parameter_group_name            = var.parameter_group_name
+  parameter_group_description     = var.parameter_group_description
+  parameter_group_use_name_prefix = var.parameter_group_use_name_prefix
+  db_parameter_group_tags         = var.db_parameter_group_tags
+  db_subnet_group_description     = var.db_subnet_group_description
+  db_subnet_group_use_name_prefix = var.db_subnet_group_use_name_prefix
+  create_db_option_group          = var.create_db_option_group
+  option_group_name               = var.option_group_name
+  option_group_description        = var.option_group_description
+  option_group_use_name_prefix    = var.option_group_use_name_prefix
+  db_option_group_tags            = var.db_option_group_tags
+  backup_window                   = var.backup_window != null ? var.backup_window : var.preferred_backup_window
+  backup_retention_period         = var.backup_retention_period
+  ca_cert_identifier              = var.ca_cert_identifier
+  copy_tags_to_snapshot           = var.copy_tags_to_snapshot
+  create_db_instance              = var.create_db_instance
+  create_db_parameter_group       = var.create_db_parameter_group
+  create_db_subnet_group          = var.create_db_subnet_group
+  db_instance_tags                = merge(local.tags, var.db_instance_tags)
+  db_name                         = var.database_name
   # Only used for an existing group, so that upgrading does not rename the generated one.
   db_subnet_group_name                  = var.create_db_subnet_group ? null : var.db_subnet_group_name
-  db_subnet_group_tags                  = local.tags
+  db_subnet_group_tags                  = merge(local.tags, var.db_subnet_group_tags)
   deletion_protection                   = var.deletion_protection
   engine                                = "mysql"
   engine_version                        = var.engine_version

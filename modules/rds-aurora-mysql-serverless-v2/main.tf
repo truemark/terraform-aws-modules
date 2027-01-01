@@ -52,7 +52,7 @@ resource "aws_rds_cluster_instance" "writer" {
   promotion_tier          = 0
   cluster_identifier      = aws_rds_cluster.cluster.cluster_identifier
   identifier_prefix       = "${aws_rds_cluster.cluster.cluster_identifier}-"
-  instance_class          = var.cluster_engine_mode == "provisioned" ? var.writer_instance_class : var.cluster_engine_mode
+  instance_class          = var.writer_instance_class
   engine                  = aws_rds_cluster.cluster.engine
   engine_version          = aws_rds_cluster.cluster.engine_version
   db_subnet_group_name    = aws_db_subnet_group.cluster.name

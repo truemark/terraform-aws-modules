@@ -76,3 +76,10 @@ resource "aws_secretsmanager_secret_version" "instance_secret" {
   }
 }
 
+# The resources above keep tracking the version they created, so read the
+# current one to pick up rotations.
+data "aws_secretsmanager_secret_version" "current" {
+  count      = var.create ? 1 : 0
+  secret_id  = aws_secretsmanager_secret.secret[count.index].id
+  depends_on = [aws_secretsmanager_secret_version.cluster_secret, aws_secretsmanager_secret_version.instance_secret]
+}

@@ -428,4 +428,8 @@ variable "vpc_id" {
   type        = string
 }
 
-
+variable "vpc_security_group_ids" {
+  description = "Additional security group IDs to attach. Set this when create_security_group is false."
+  type        = list(string)
+  default     = []
+}

@@ -321,7 +321,7 @@ resource "aws_cloudwatch_metric_alarm" "master_maximum_used_transaction_ids_high
 # WriteIOPS is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "master_write_iops" {
   count                     = var.create_anomaly_alarms && var.create_master_write_iops_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "WriteIOPS anomaly on master detected. Examine replication lag."
   alarm_name                = "${var.db_instance_id}_write_iops_master_anomaly"
@@ -359,7 +359,7 @@ resource "aws_cloudwatch_metric_alarm" "master_write_iops" {
 # WriteThroughput is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "master_write_throughput" {
   count                     = var.create_anomaly_alarms && var.create_master_write_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Write throughput anomaly on master detected. Examine replication lag."
   alarm_name                = "${var.db_instance_id}_write_throughput_anomaly"
@@ -397,7 +397,7 @@ resource "aws_cloudwatch_metric_alarm" "master_write_throughput" {
 # WriteLatency is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "master_write_latency" {
   count                     = var.create_anomaly_alarms && var.create_master_write_latency_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Write throughput anomaly on master detected. Examine replication lag."
   alarm_name                = "${var.db_instance_id}_write_latency_anomaly"
@@ -435,7 +435,7 @@ resource "aws_cloudwatch_metric_alarm" "master_write_latency" {
 # ReadIOPS is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "master_read_iops" {
   count                     = var.create_anomaly_alarms && var.create_master_read_iops_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "ReadIOPS anomaly on master detected. Examine replication lag."
   alarm_name                = "${var.db_instance_id}_read_iops_anomaly"
@@ -473,7 +473,7 @@ resource "aws_cloudwatch_metric_alarm" "master_read_iops" {
 # ReadThroughput is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "master_read_throughput" {
   count                     = var.create_anomaly_alarms && var.create_master_read_throughput_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Read throughput anomaly on master detected. Examine replication lag."
   alarm_name                = "${var.db_instance_id}_read_throughput_anomaly"
@@ -511,7 +511,7 @@ resource "aws_cloudwatch_metric_alarm" "master_read_throughput" {
 # ReadLatency is valid on both master and replica
 resource "aws_cloudwatch_metric_alarm" "master_read_latency" {
   count                     = var.create_anomaly_alarms && var.create_master_read_latency_anomaly_alarm ? 1 : 0
-  actions_enabled           = false
+  actions_enabled           = var.anomaly_actions_enabled
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "Read latency anomaly on master detected. Examine replication lag."
   alarm_name                = "${var.db_instance_id}_read_latency_anomaly"
@@ -819,7 +819,7 @@ resource "aws_cloudwatch_metric_alarm" "master_freeable_memory" {
   alarm_actions             = [data.aws_sns_topic.topic.arn]
   alarm_description         = "FreeableMemory anomaly on master detected. Examine replication lag."
   alarm_name                = "${var.db_instance_id}_freeable_memory_anomaly"
-  comparison_operator       = "GreaterThanUpperThreshold"
+  comparison_operator       = "LessThanLowerThreshold"
   evaluation_periods        = local.thresholds["FreeableMemoryEvaluationPeriods"]
   insufficient_data_actions = [data.aws_sns_topic.topic.arn]
   ok_actions                = [data.aws_sns_topic.topic.arn]
