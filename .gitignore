@@ -24,3 +24,15 @@ terraform.rc
 *.swp
 *.swo
 *~
+
+# Terragrunt
+.terragrunt-cache
+
+# Local notes and environments
+notes.txt
+.env
+.venv
+
+# Python
+__pycache__/
+*.py[cod]

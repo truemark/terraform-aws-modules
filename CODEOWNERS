@@ -10,10 +10,26 @@
 *                                               @truemark/truemark
 
 # Modules
+/modules/database-prometheus-alerts/           @truemark/db-warden
 /modules/nat-instance/                         @truemark/harmony
 /modules/network-parameters/                   @truemark/harmony
+/modules/rds-aurora-alarms/                    @truemark/db-warden
+/modules/rds-aurora-mysql/                     @truemark/db-warden
+/modules/rds-aurora-mysql-serverless-v2/       @truemark/db-warden
+/modules/rds-aurora-postgres/                  @truemark/db-warden
+/modules/rds-aurora-postgres-serverless-v2/    @truemark/db-warden
+/modules/rds-custom-mssql/                     @truemark/db-warden
+/modules/rds-custom-oracle/                    @truemark/db-warden
+/modules/rds-mssql/                            @truemark/db-warden
+/modules/rds-mssql-alarms/                     @truemark/db-warden
+/modules/rds-mysql/                            @truemark/db-warden
+/modules/rds-oracle/                           @truemark/db-warden
+/modules/rds-oracle-alarms/                    @truemark/db-warden
+/modules/rds-postgres/                         @truemark/db-warden
+/modules/rds-postgres-alarms/                  @truemark/db-warden
+/modules/rds-proxy/                            @truemark/db-warden
+/modules/rds-secret/                           @truemark/db-warden
+/modules/redshift-cluster/                     @truemark/db-warden
+/modules/redshift-serverless/                  @truemark/db-warden
 /modules/standard-tags/                        @truemark/harmony
 /modules/vpc/                                  @truemark/harmony
-
-# TODO: replace with one rule per module when the database modules land
-/modules/database/                             @truemark/db-warden

@@ -38,6 +38,30 @@ example. Runnable examples live under `examples/`.
 | [NAT Instance](https://github.com/truemark/terraform-aws-modules/tree/main/modules/nat-instance) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/nat-instance) |
 | [Network Parameters](https://github.com/truemark/terraform-aws-modules/tree/main/modules/network-parameters) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/network-parameters) |
 
+### Database
+
+| Module | Path | Example |
+|---|---|---|
+| [Database Prometheus Alerts](https://github.com/truemark/terraform-aws-modules/tree/main/modules/database-prometheus-alerts) | `database-prometheus-alerts` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/database-prometheus-alerts) |
+| [Rds Aurora Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-alarms) | `rds-aurora-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-alarms) |
+| [Rds Aurora Mysql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-mysql) | `rds-aurora-mysql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-mysql) |
+| [Rds Aurora Mysql Serverless V2](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-mysql-serverless-v2) | `rds-aurora-mysql-serverless-v2` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-mysql-serverless-v2) |
+| [Rds Aurora Postgres](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-postgres) | `rds-aurora-postgres` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-postgres) |
+| [Rds Aurora Postgres Serverless V2](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-aurora-postgres-serverless-v2) | `rds-aurora-postgres-serverless-v2` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-aurora-postgres-serverless-v2) |
+| [Rds Custom Mssql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-custom-mssql) | `rds-custom-mssql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-custom-mssql) |
+| [Rds Custom Oracle](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-custom-oracle) | `rds-custom-oracle` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-custom-oracle) |
+| [Rds Mssql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-mssql) | `rds-mssql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-mssql) |
+| [Rds Mssql Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-mssql-alarms) | `rds-mssql-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-mssql-alarms) |
+| [Rds Mysql](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-mysql) | `rds-mysql` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-mysql) |
+| [Rds Oracle](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-oracle) | `rds-oracle` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-oracle) |
+| [Rds Oracle Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-oracle-alarms) | `rds-oracle-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-oracle-alarms) |
+| [Rds Postgres](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-postgres) | `rds-postgres` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-postgres) |
+| [Rds Postgres Alarms](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-postgres-alarms) | `rds-postgres-alarms` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-postgres-alarms) |
+| [Rds Proxy](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-proxy) | `rds-proxy` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-proxy) |
+| [Rds Secret](https://github.com/truemark/terraform-aws-modules/tree/main/modules/rds-secret) | `rds-secret` | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/rds-secret) |
+| [Redshift Cluster](https://github.com/truemark/terraform-aws-modules/tree/main/modules/redshift-cluster) | `redshift-cluster` |  |
+| [Redshift Serverless](https://github.com/truemark/terraform-aws-modules/tree/main/modules/redshift-serverless) | `redshift-serverless` |  |
+
 ## Repository layout
 
 ```
