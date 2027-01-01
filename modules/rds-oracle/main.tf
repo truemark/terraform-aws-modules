@@ -151,7 +151,7 @@ resource "aws_db_instance" "read_replica" {
   deletion_protection        = var.replica_deletion_protection
   skip_final_snapshot        = true
 
-  tags = merge(local.tags, { "yleo:role" = "read-replica" })
+  tags = local.tags
 
   timeouts {
     create = "${var.db_instance_create_timeout}m"

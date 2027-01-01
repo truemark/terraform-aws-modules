@@ -514,6 +514,12 @@ variable "db_connections_evaluation_periods" {
   default     = 10
 }
 
+variable "custom_metrics_namespace" {
+  description = "The CloudWatch namespace where you publish the filesys-pct-used metric with an rds-instance dimension. The local storage alarms are only created when this is set."
+  type        = string
+  default     = null
+}
+
 variable "db_connections_threshold" {
   description = "The total number of connections to the db."
   type        = number

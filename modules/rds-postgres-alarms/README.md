@@ -3,6 +3,10 @@ This repo defines AWS RDS postgres specific alarm definitions (not Aurora). Thes
 
 Each alarm listed below is created by default. Creation can be disabled by setting the associated alarm create parameter to false. For example, to not create the alarm replica_db_load_anomaly, set the parameter create_replica_db_load_anomaly_alarm to false.
 
+The `master_local_storage_pct_low` and `replica_local_storage_pct_low` alarms use `filesys-pct-used`, a metric that RDS
+does not publish. They are only created when `custom_metrics_namespace` names the CloudWatch namespace where you publish
+it, with an `rds-instance` dimension.
+
 Threshold alarms are included. Anomaly alarm creation can be disabled by setting the variable create_anomaly_alarms to false.
 
 

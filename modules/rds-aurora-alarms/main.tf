@@ -187,7 +187,7 @@ locals {
 #
 #     metric {
 #       metric_name = "RDS-total-memory"
-#       namespace   = "YL"
+#       namespace   = "<custom namespace>"
 #       period      = "60"
 #       stat        = "Maximum"
 #       unit        = "Kilobytes"

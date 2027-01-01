@@ -17,7 +17,6 @@
 /modules/rds-aurora-mysql/                     @truemark/db-warden
 /modules/rds-aurora-mysql-serverless-v2/       @truemark/db-warden
 /modules/rds-aurora-postgres/                  @truemark/db-warden
-/modules/rds-aurora-postgres-serverless/       @truemark/db-warden
 /modules/rds-aurora-postgres-serverless-v2/    @truemark/db-warden
 /modules/rds-custom-mssql/                     @truemark/db-warden
 /modules/rds-custom-oracle/                    @truemark/db-warden

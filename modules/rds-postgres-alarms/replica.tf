@@ -129,12 +129,12 @@ resource "aws_cloudwatch_metric_alarm" "replica_swap_usage_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "replica_local_storage_pct_low" {
-  count                     = local.create_replica && var.create_replica_local_storage_pct_low_alarm ? 1 : 0
+  count                     = var.custom_metrics_namespace != null && local.create_replica && var.create_replica_local_storage_pct_low_alarm ? 1 : 0
   alarm_name                = "${var.replica_db_instance_id}_local_storage_pct_low_static"
   comparison_operator       = "GreaterThanThreshold"
   evaluation_periods        = local.thresholds["LocalStoragePctEvaluationPeriods"]
   metric_name               = "filesys-pct-used"
-  namespace                 = "YL"
+  namespace                 = var.custom_metrics_namespace
   period                    = "60"
   statistic                 = "Average"
   threshold                 = local.thresholds["LocalStoragePctThreshold"]
