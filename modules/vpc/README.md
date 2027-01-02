@@ -31,6 +31,9 @@ Private, public, intra, database and elasticache subnets are created by default;
 set the matching variable to `false` to leave one out. Redshift subnets are off
 by default.
 
+Subnets are only placed in standard availability zones. Local Zones and Wavelength
+Zones are never used, even if the account has opted in to them.
+
 ## Subnet layout
 
 Offsets are relative to the network address and are shown for three availability
