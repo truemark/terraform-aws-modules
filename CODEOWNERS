@@ -10,9 +10,17 @@
 *                                               @truemark/truemark
 
 # Modules
+/modules/bitbucket-oidc-provider/              @truemark/harmony
+/modules/bitbucket-oidc-provisioner/           @truemark/harmony
 /modules/database-prometheus-alerts/           @truemark/db-warden
+/modules/github-oidc-provider/                 @truemark/harmony
+/modules/github-oidc-provisioner/              @truemark/harmony
+/modules/gitlab-oidc-provider/                 @truemark/harmony
+/modules/gitlab-oidc-provisioner/              @truemark/harmony
+/modules/iam-policies/                         @truemark/harmony
 /modules/nat-instance/                         @truemark/harmony
 /modules/network-parameters/                   @truemark/harmony
+/modules/provisioner/                          @truemark/harmony
 /modules/rds-aurora-alarms/                    @truemark/db-warden
 /modules/rds-aurora-mysql/                     @truemark/db-warden
 /modules/rds-aurora-mysql-serverless-v2/       @truemark/db-warden
@@ -31,5 +39,6 @@
 /modules/rds-secret/                           @truemark/db-warden
 /modules/redshift-cluster/                     @truemark/db-warden
 /modules/redshift-serverless/                  @truemark/db-warden
+/modules/s3-iam/                               @truemark/harmony
 /modules/standard-tags/                        @truemark/harmony
 /modules/vpc/                                  @truemark/harmony

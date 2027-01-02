@@ -30,6 +30,20 @@ example. Runnable examples live under `examples/`.
 |--------|
 | [Standard Tags](https://github.com/truemark/terraform-aws-modules/tree/main/modules/standard-tags) |
 
+### IAM and CI/CD access
+
+| Module | Example |
+|--------|---------|
+| [Bitbucket OIDC Provider](https://github.com/truemark/terraform-aws-modules/tree/main/modules/bitbucket-oidc-provider) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/bitbucket-oidc-provider) |
+| [Bitbucket OIDC Provisioner](https://github.com/truemark/terraform-aws-modules/tree/main/modules/bitbucket-oidc-provisioner) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/bitbucket-oidc-provisioner) |
+| [GitHub OIDC Provider](https://github.com/truemark/terraform-aws-modules/tree/main/modules/github-oidc-provider) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/github-oidc-provider) |
+| [GitHub OIDC Provisioner](https://github.com/truemark/terraform-aws-modules/tree/main/modules/github-oidc-provisioner) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/github-oidc-provisioner) |
+| [GitLab OIDC Provider](https://github.com/truemark/terraform-aws-modules/tree/main/modules/gitlab-oidc-provider) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/gitlab-oidc-provider) |
+| [GitLab OIDC Provisioner](https://github.com/truemark/terraform-aws-modules/tree/main/modules/gitlab-oidc-provisioner) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/gitlab-oidc-provisioner) |
+| [IAM Policies](https://github.com/truemark/terraform-aws-modules/tree/main/modules/iam-policies) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/iam-policies) |
+| [Provisioner](https://github.com/truemark/terraform-aws-modules/tree/main/modules/provisioner) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/provisioner) |
+| [S3 Bucket with IAM Access](https://github.com/truemark/terraform-aws-modules/tree/main/modules/s3-iam) | [Example](https://github.com/truemark/terraform-aws-modules/tree/main/examples/s3-iam) |
+
 ### Networking
 
 | Module | Example |
