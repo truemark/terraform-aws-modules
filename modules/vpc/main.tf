@@ -1,4 +1,12 @@
-data "aws_availability_zones" "available" {}
+data "aws_availability_zones" "available" {
+  state = "available"
+
+  # Excludes Local Zones and Wavelength Zones the account has opted in to
+  filter {
+    name   = "opt-in-status"
+    values = ["opt-in-not-required"]
+  }
+}
 
 locals {
   # This determines the size of the private subnets
